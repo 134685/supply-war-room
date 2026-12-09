@@ -1,0 +1,178 @@
+[
+ {
+  "material_id": "M03",
+  "supplier_id": "SUP04",
+  "safety_stock": 96,
+  "current_stock": 142,
+  "daily_usage": 6.4,
+  "reorder_point": 129.6,
+  "coverage_days": 22.19,
+  "in_transit": [
+   {
+    "supplier_id": "SUP04",
+    "qty": 45,
+    "eta_day": 5
+   }
+  ]
+ },
+ {
+  "material_id": "M05",
+  "supplier_id": "SUP01",
+  "safety_stock": 80,
+  "current_stock": 31,
+  "daily_usage": 6.4,
+  "reorder_point": 108.0,
+  "coverage_days": 4.84,
+  "in_transit": [
+   {
+    "supplier_id": "SUP01",
+    "qty": 32,
+    "eta_day": 8
+   }
+  ]
+ },
+ {
+  "material_id": "M04",
+  "supplier_id": "SUP01",
+  "safety_stock": 64,
+  "current_stock": 51,
+  "daily_usage": 12.8,
+  "reorder_point": 86.4,
+  "coverage_days": 3.98,
+  "in_transit": [
+   {
+    "supplier_id": "SUP01",
+    "qty": 40,
+    "eta_day": 9
+   }
+  ]
+ },
+ {
+  "material_id": "M06",
+  "supplier_id": "SUP07",
+  "safety_stock": 12,
+  "current_stock": 26,
+  "daily_usage": 0.8,
+  "reorder_point": 16.2,
+  "coverage_days": 32.5,
+  "in_transit": [
+   {
+    "supplier_id": "SUP07",
+    "qty": 6,
+    "eta_day": 12
+   }
+  ]
+ },
+ {
+  "material_id": "M08",
+  "supplier_id": "SUP10",
+  "safety_stock": 120,
+  "current_stock": 268,
+  "daily_usage": 6.4,
+  "reorder_point": 162.0,
+  "coverage_days": 41.88,
+  "in_transit": [
+   {
+    "supplier_id": "SUP10",
+    "qty": 45,
+    "eta_day": 6
+   }
+  ]
+ },
+ {
+  "material_id": "M10",
+  "supplier_id": "SUP13",
+  "safety_stock": 110,
+  "current_stock": 233,
+  "daily_usage": 6.4,
+  "reorder_point": 148.5,
+  "coverage_days": 36.41,
+  "in_transit": [
+   {
+    "supplier_id": "SUP13",
+    "qty": 45,
+    "eta_day": 7
+   }
+  ]
+ },
+ {
+  "material_id": "M09",
+  "supplier_id": "SUP17",
+  "safety_stock": 130,
+  "current_stock": 296,
+  "daily_usage": 6.4,
+  "reorder_point": 175.5,
+  "coverage_days": 46.25,
+  "in_transit": [
+   {
+    "supplier_id": "SUP17",
+    "qty": 45,
+    "eta_day": 10
+   }
+  ]
+ },
+ {
+  "material_id": "M07",
+  "supplier_id": "SUP21",
+  "safety_stock": 360,
+  "current_stock": 88,
+  "daily_usage": 9.6,
+  "reorder_point": 486.0,
+  "coverage_days": 9.17,
+  "in_transit": [
+   {
+    "supplier_id": "SUP21",
+    "qty": 60,
+    "eta_day": 5
+   }
+  ]
+ },
+ {
+  "material_id": "M11",
+  "supplier_id": "SUP26",
+  "safety_stock": 14,
+  "current_stock": 33,
+  "daily_usage": 0.8,
+  "reorder_point": 18.9,
+  "coverage_days": 41.25,
+  "in_transit": [
+   {
+    "supplier_id": "SUP26",
+    "qty": 6,
+    "eta_day": 14
+   }
+  ]
+ },
+ {
+  "material_id": "M01",
+  "supplier_id": "SUP29",
+  "safety_stock": 160,
+  "current_stock": 402,
+  "daily_usage": 6.4,
+  "reorder_point": 216.0,
+  "coverage_days": 62.81,
+  "in_transit": [
+   {
+    "supplier_id": "SUP29",
+    "qty": 96,
+    "eta_day": 21
+   }
+  ]
+ },
+ {
+  "material_id": "M02",
+  "supplier_id": "SUP29",
+  "safety_stock": 160,
+  "current_stock": 418,
+  "daily_usage": 6.4,
+  "reorder_point": 216.0,
+  "coverage_days": 65.31,
+  "in_transit": [
+   {
+    "supplier_id": "SUP29",
+    "qty": 96,
+    "eta_day": 21
+   }
+  ]
+ }
+]

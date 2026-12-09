@@ -1,0 +1,12 @@
+﻿material_id,name,spec,kraljic_type,criticality,unit,qty_per_server,annual_demand,unit_weight_kg,volumetric_ratio,alternate_path,transport_mode
+M01,B300 GPU加速卡,NVIDIA B300 288GB HBM3e,战略,A,只,8,1920,1.5,1.5,none,专车
+M02,HBM3e显存,HBM3e 12hi 288GB 堆叠,战略,A,只,8,1920,0.03,1.2,none,专车
+M03,26层HDI计算板,26层HDI / M8级CCL / 服务器计算板,瓶颈,A,块,8,1920,0.85,1.6,none,零担
+M04,液冷UQD快接头,UQD-04 不锈钢无滴漏快接头 / 配CDU歧管,瓶颈,B,只,16,3840,0.35,1.5,compatible,专车
+M05,液冷冷板,铜基微通道冷板 / 8卡GPU直触,瓶颈,A,套,8,1920,1.2,1.8,none,专车
+M06,高速背板连接器,224G高速背板连接器 + 内部铜缆,瓶颈,A,套,1,240,2.4,1.5,none,零担
+M07,高端MLCC,0201/0402 高容MLCC 车规级,瓶颈,C,千只,12,2880,0.02,1.2,compatible,零担
+M08,800G光模块,800G OSFP DR8 光模块,杠杆,B,只,8,1920,0.12,1.4,direct,零担
+M09,企业级NVMe SSD,E3.S 3.84TB PCIe5.0 企业级,杠杆,C,只,8,1920,0.09,1.3,direct,零担
+M10,CRPS电源模块,CRPS 5.5kW 钛金 冗余电源,杠杆,B,只,8,1920,2.1,1.5,direct,零担
+M11,机箱钣金与散热模组,8U机箱钣金 + 风墙散热模组,一般,C,套,1,240,38.0,2.6,direct,专车

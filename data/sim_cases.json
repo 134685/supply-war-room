@@ -1,0 +1,2041 @@
+{
+ "sim": [
+  {
+   "input": {
+    "target": {
+     "type": "supplier",
+     "id": "SUP01"
+    },
+    "days": 7,
+    "event": "台风"
+   },
+   "result": {
+    "target": {
+     "type": "supplier",
+     "id": "SUP01",
+     "name": "华辰精密"
+    },
+    "days": 7,
+    "event": "台风",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP01",
+      "name": "华辰精密",
+      "city": "东莞"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M04",
+      "name": "液冷UQD快接头",
+      "criticality": "B",
+      "affected_share": 0.55,
+      "affected_suppliers": [
+       "华辰精密"
+      ],
+      "coverage_days": 7.2,
+      "stockout_day": 7.2,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP02",
+        "name": "恒信热控",
+        "cert_status": "已认证",
+        "take_monthly": 176,
+        "headroom_monthly": 4154,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.55,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 604,
+       "price_delta": -15840,
+       "ramp": 1918,
+       "total": -13318
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 恒信热控 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M05",
+      "name": "液冷冷板",
+      "criticality": "A",
+      "affected_share": 0.55,
+      "affected_suppliers": [
+       "华辰精密"
+      ],
+      "coverage_days": 8.8,
+      "stockout_day": 8.8,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP02",
+        "name": "恒信热控",
+        "cert_status": "已认证",
+        "take_monthly": 88,
+        "headroom_monthly": 547,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.55,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 604,
+       "price_delta": -12320,
+       "ramp": 915,
+       "total": -10801
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 恒信热控 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "none"
+     }
+    ],
+    "line": {
+     "downtime_days": 0.0,
+     "lost_units": 0.0,
+     "nominal_margin_loss": 0,
+     "recoverable_units": 0.0,
+     "unrecoverable_units": 0.0,
+     "catchup_days": 0.0,
+     "margin_loss": 0,
+     "late_days": 0.0,
+     "penalty": 0,
+     "penalty_cap_hit": false,
+     "penalty_cap_amount": 0,
+     "switch_cost_total": -24119,
+     "total_hard_loss": 0
+    },
+    "worst_tier": "可切换"
+   }
+  },
+  {
+   "input": {
+    "target": {
+     "type": "city",
+     "id": "东莞"
+    },
+    "days": 7,
+    "event": "台风"
+   },
+   "result": {
+    "target": {
+     "type": "city",
+     "id": "东莞",
+     "name": "东莞"
+    },
+    "days": 7,
+    "event": "台风",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP01",
+      "name": "华辰精密",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP08",
+      "name": "安拓互连",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP13",
+      "name": "源盛电能",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP26",
+      "name": "盈长精密",
+      "city": "东莞"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M04",
+      "name": "液冷UQD快接头",
+      "criticality": "B",
+      "affected_share": 0.55,
+      "affected_suppliers": [
+       "华辰精密"
+      ],
+      "coverage_days": 7.2,
+      "stockout_day": 7.2,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP02",
+        "name": "恒信热控",
+        "cert_status": "已认证",
+        "take_monthly": 176,
+        "headroom_monthly": 4154,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.55,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 604,
+       "price_delta": -15840,
+       "ramp": 1918,
+       "total": -13318
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 恒信热控 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M05",
+      "name": "液冷冷板",
+      "criticality": "A",
+      "affected_share": 0.55,
+      "affected_suppliers": [
+       "华辰精密"
+      ],
+      "coverage_days": 8.8,
+      "stockout_day": 8.8,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP02",
+        "name": "恒信热控",
+        "cert_status": "已认证",
+        "take_monthly": 88,
+        "headroom_monthly": 547,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.55,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 604,
+       "price_delta": -12320,
+       "ramp": 915,
+       "total": -10801
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 恒信热控 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M06",
+      "name": "高速背板连接器",
+      "criticality": "A",
+      "affected_share": 0.3,
+      "affected_suppliers": [
+       "安拓互连"
+      ],
+      "coverage_days": 108.3,
+      "stockout_day": 108.3,
+      "in_transit_counted": 0,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP07",
+        "name": "迅联连接",
+        "reason": "可承接量 6 < MOQ 10"
+       },
+       {
+        "supplier_id": "SUP09",
+        "name": "铭泰精密",
+        "reason": "可承接量 6 < MOQ 100"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 6 < MOQ 10；可承接量 6 < MOQ 100），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M10",
+      "name": "CRPS电源模块",
+      "criticality": "B",
+      "affected_share": 0.4,
+      "affected_suppliers": [
+       "源盛电能"
+      ],
+      "coverage_days": 108.6,
+      "stockout_day": 108.6,
+      "in_transit_counted": 45,
+      "backups": [
+       {
+        "supplier_id": "SUP14",
+        "name": "宝光电子",
+        "cert_status": "已认证",
+        "take_monthly": 64,
+        "headroom_monthly": 2162,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.4,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 27,
+       "price_delta": -7040,
+       "ramp": 928,
+       "total": -6085
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 宝光电子 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M11",
+      "name": "机箱钣金与散热模组",
+      "criticality": "C",
+      "affected_share": 0.65,
+      "affected_suppliers": [
+       "盈长精密"
+      ],
+      "coverage_days": 63.5,
+      "stockout_day": 63.5,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP27",
+        "name": "鸿隼金属",
+        "cert_status": "已认证",
+        "take_monthly": 13,
+        "headroom_monthly": 291,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.65,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 802,
+       "price_delta": -10400,
+       "ramp": 1014,
+       "total": -8584
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 鸿隼金属 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "direct"
+     }
+    ],
+    "line": {
+     "downtime_days": 0.0,
+     "lost_units": 0.0,
+     "nominal_margin_loss": 0,
+     "recoverable_units": 0.0,
+     "unrecoverable_units": 0.0,
+     "catchup_days": 0.0,
+     "margin_loss": 0,
+     "late_days": 0.0,
+     "penalty": 0,
+     "penalty_cap_hit": false,
+     "penalty_cap_amount": 0,
+     "switch_cost_total": -38789,
+     "total_hard_loss": 0
+    },
+    "worst_tier": "无解"
+   }
+  },
+  {
+   "input": {
+    "target": {
+     "type": "province",
+     "id": "广东"
+    },
+    "days": 7,
+    "event": "台风"
+   },
+   "result": {
+    "target": {
+     "type": "province",
+     "id": "广东",
+     "name": "广东"
+    },
+    "days": 7,
+    "event": "台风",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP01",
+      "name": "华辰精密",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP02",
+      "name": "恒信热控",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP04",
+      "name": "联科电子",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP05",
+      "name": "晶合板业",
+      "city": "惠州"
+     },
+     {
+      "supplier_id": "SUP07",
+      "name": "迅联连接",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP08",
+      "name": "安拓互连",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP13",
+      "name": "源盛电能",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP14",
+      "name": "宝光电子",
+      "city": "惠州"
+     },
+     {
+      "supplier_id": "SUP15",
+      "name": "群辉电源",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP20",
+      "name": "深存数码",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP21",
+      "name": "禾田电子",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP22",
+      "name": "风禾高科",
+      "city": "肇庆"
+     },
+     {
+      "supplier_id": "SUP26",
+      "name": "盈长精密",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP27",
+      "name": "鸿隼金属",
+      "city": "中山"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M03",
+      "name": "26层HDI计算板",
+      "criticality": "A",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "联科电子",
+       "晶合板业"
+      ],
+      "coverage_days": 34.4,
+      "stockout_day": 34.4,
+      "in_transit_counted": 45,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP06",
+        "name": "越洋电路",
+        "reason": "可承接量 136 < MOQ 150"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 136 < MOQ 150），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M04",
+      "name": "液冷UQD快接头",
+      "criticality": "B",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "华辰精密",
+       "恒信热控"
+      ],
+      "coverage_days": 4.7,
+      "stockout_day": 4.7,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP03",
+        "name": "瑞通流体",
+        "cert_status": "需验证",
+        "take_monthly": 272,
+        "headroom_monthly": 10152,
+        "switch_days": 112
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.85,
+      "switch_days": 112,
+      "earliest_switch_day": 112,
+      "switch_cost": {
+       "verify": 80000,
+       "expedite": 68579,
+       "price_delta": -51200,
+       "ramp": 2611,
+       "total": 99991
+      },
+      "downtime_days": 2.3,
+      "tier": "中断期内无法切换",
+      "note": "备选 瑞通流体 需完成认证，第 112 天才能切换；中断 7 天内库存仅覆盖 4.7 天",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M05",
+      "name": "液冷冷板",
+      "criticality": "A",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "华辰精密",
+       "恒信热控"
+      ],
+      "coverage_days": 5.7,
+      "stockout_day": 5.7,
+      "in_transit_counted": 0,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP03",
+        "name": "瑞通流体",
+        "reason": "可承接量 136 < MOQ 300"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 1.3,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 136 < MOQ 300），需开新源或客户特批替代料",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M06",
+      "name": "高速背板连接器",
+      "criticality": "A",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "迅联连接",
+       "安拓互连"
+      ],
+      "coverage_days": 38.2,
+      "stockout_day": 38.2,
+      "in_transit_counted": 0,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP09",
+        "name": "铭泰精密",
+        "reason": "可承接量 17 < MOQ 100"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 17 < MOQ 100），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M07",
+      "name": "高端MLCC",
+      "criticality": "C",
+      "affected_share": 1.0,
+      "affected_suppliers": [
+       "禾田电子",
+       "风禾高科"
+      ],
+      "coverage_days": 15.4,
+      "stockout_day": 15.4,
+      "in_transit_counted": 60,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP24",
+        "name": "巨容电子",
+        "reason": "可承接量 240 < MOQ 800"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 240 < MOQ 800），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M09",
+      "name": "企业级NVMe SSD",
+      "criticality": "C",
+      "affected_share": 0.1,
+      "affected_suppliers": [
+       "深存数码"
+      ],
+      "coverage_days": 462.5,
+      "stockout_day": 462.5,
+      "in_transit_counted": 0,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP17",
+        "name": "星汉存储",
+        "reason": "可承接量 16 < MOQ 50"
+       },
+       {
+        "supplier_id": "SUP19",
+        "name": "江城存储",
+        "reason": "可承接量 16 < MOQ 30"
+       },
+       {
+        "supplier_id": "SUP18",
+        "name": "铠芯半导体",
+        "reason": "可承接量 16 < MOQ 40"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 16 < MOQ 30；可承接量 16 < MOQ 40；可承接量 16 < MOQ 50），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M10",
+      "name": "CRPS电源模块",
+      "criticality": "B",
+      "affected_share": 0.9,
+      "affected_suppliers": [
+       "源盛电能",
+       "宝光电子",
+       "群辉电源"
+      ],
+      "coverage_days": 48.3,
+      "stockout_day": 48.3,
+      "in_transit_counted": 45,
+      "backups": [
+       {
+        "supplier_id": "SUP16",
+        "name": "舒能科技",
+        "cert_status": "需验证",
+        "take_monthly": 144,
+        "headroom_monthly": 2959,
+        "switch_days": 70
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.9,
+      "switch_days": 70,
+      "earliest_switch_day": 70,
+      "switch_cost": {
+       "verify": 80000,
+       "expedite": 180,
+       "price_delta": -29600,
+       "ramp": 1843,
+       "total": 52423
+      },
+      "downtime_days": 0.0,
+      "tier": "中断期内无法切换",
+      "note": "备选 舒能科技 需完成认证，第 70 天才能切换；中断 7 天内库存仅覆盖 48.3 天（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M11",
+      "name": "机箱钣金与散热模组",
+      "criticality": "C",
+      "affected_share": 1.0,
+      "affected_suppliers": [
+       "盈长精密",
+       "鸿隼金属"
+      ],
+      "coverage_days": 41.3,
+      "stockout_day": 41.3,
+      "in_transit_counted": 0,
+      "backups": [],
+      "rejected": [],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（区域内无在册备选），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     }
+    ],
+    "line": {
+     "downtime_days": 2.3,
+     "lost_units": 46.3,
+     "nominal_margin_loss": 20812500,
+     "recoverable_units": 46.3,
+     "unrecoverable_units": 0.0,
+     "catchup_days": 11.6,
+     "margin_loss": 0,
+     "late_days": 13.9,
+     "penalty": 13875000,
+     "penalty_cap_hit": true,
+     "penalty_cap_amount": 13875000,
+     "switch_cost_total": 152414,
+     "total_hard_loss": 13875000
+    },
+    "worst_tier": "无解"
+   }
+  },
+  {
+   "input": {
+    "target": {
+     "type": "province",
+     "id": "广东"
+    },
+    "days": 20,
+    "event": "限电"
+   },
+   "result": {
+    "target": {
+     "type": "province",
+     "id": "广东",
+     "name": "广东"
+    },
+    "days": 20,
+    "event": "限电",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP01",
+      "name": "华辰精密",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP02",
+      "name": "恒信热控",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP04",
+      "name": "联科电子",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP05",
+      "name": "晶合板业",
+      "city": "惠州"
+     },
+     {
+      "supplier_id": "SUP07",
+      "name": "迅联连接",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP08",
+      "name": "安拓互连",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP13",
+      "name": "源盛电能",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP14",
+      "name": "宝光电子",
+      "city": "惠州"
+     },
+     {
+      "supplier_id": "SUP15",
+      "name": "群辉电源",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP20",
+      "name": "深存数码",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP21",
+      "name": "禾田电子",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP22",
+      "name": "风禾高科",
+      "city": "肇庆"
+     },
+     {
+      "supplier_id": "SUP26",
+      "name": "盈长精密",
+      "city": "东莞"
+     },
+     {
+      "supplier_id": "SUP27",
+      "name": "鸿隼金属",
+      "city": "中山"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M03",
+      "name": "26层HDI计算板",
+      "criticality": "A",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "联科电子",
+       "晶合板业"
+      ],
+      "coverage_days": 34.4,
+      "stockout_day": 34.4,
+      "in_transit_counted": 45,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP06",
+        "name": "越洋电路",
+        "reason": "可承接量 136 < MOQ 150"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 136 < MOQ 150），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M04",
+      "name": "液冷UQD快接头",
+      "criticality": "B",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "华辰精密",
+       "恒信热控"
+      ],
+      "coverage_days": 8.4,
+      "stockout_day": 8.4,
+      "in_transit_counted": 40,
+      "backups": [
+       {
+        "supplier_id": "SUP03",
+        "name": "瑞通流体",
+        "cert_status": "需验证",
+        "take_monthly": 272,
+        "headroom_monthly": 10152,
+        "switch_days": 112
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.85,
+      "switch_days": 112,
+      "earliest_switch_day": 112,
+      "switch_cost": {
+       "verify": 80000,
+       "expedite": 68579,
+       "price_delta": -51200,
+       "ramp": 2611,
+       "total": 99991
+      },
+      "downtime_days": 11.6,
+      "tier": "中断期内无法切换",
+      "note": "备选 瑞通流体 需完成认证，第 112 天才能切换；中断 20 天内库存仅覆盖 8.4 天",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M05",
+      "name": "液冷冷板",
+      "criticality": "A",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "华辰精密",
+       "恒信热控"
+      ],
+      "coverage_days": 11.6,
+      "stockout_day": 11.6,
+      "in_transit_counted": 32,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP03",
+        "name": "瑞通流体",
+        "reason": "可承接量 136 < MOQ 300"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 8.4,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 136 < MOQ 300），需开新源或客户特批替代料",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M06",
+      "name": "高速背板连接器",
+      "criticality": "A",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "迅联连接",
+       "安拓互连"
+      ],
+      "coverage_days": 47.1,
+      "stockout_day": 47.1,
+      "in_transit_counted": 6,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP09",
+        "name": "铭泰精密",
+        "reason": "可承接量 17 < MOQ 100"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 17 < MOQ 100），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M07",
+      "name": "高端MLCC",
+      "criticality": "C",
+      "affected_share": 1.0,
+      "affected_suppliers": [
+       "禾田电子",
+       "风禾高科"
+      ],
+      "coverage_days": 15.4,
+      "stockout_day": 15.4,
+      "in_transit_counted": 60,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP24",
+        "name": "巨容电子",
+        "reason": "可承接量 240 < MOQ 800"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 4.6,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 240 < MOQ 800），需开新源或客户特批替代料",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M09",
+      "name": "企业级NVMe SSD",
+      "criticality": "C",
+      "affected_share": 0.1,
+      "affected_suppliers": [
+       "深存数码"
+      ],
+      "coverage_days": 532.8,
+      "stockout_day": 532.8,
+      "in_transit_counted": 45,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP17",
+        "name": "星汉存储",
+        "reason": "可承接量 16 < MOQ 50"
+       },
+       {
+        "supplier_id": "SUP19",
+        "name": "江城存储",
+        "reason": "可承接量 16 < MOQ 30"
+       },
+       {
+        "supplier_id": "SUP18",
+        "name": "铠芯半导体",
+        "reason": "可承接量 16 < MOQ 40"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 16 < MOQ 30；可承接量 16 < MOQ 40；可承接量 16 < MOQ 50），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M10",
+      "name": "CRPS电源模块",
+      "criticality": "B",
+      "affected_share": 0.9,
+      "affected_suppliers": [
+       "源盛电能",
+       "宝光电子",
+       "群辉电源"
+      ],
+      "coverage_days": 48.3,
+      "stockout_day": 48.3,
+      "in_transit_counted": 45,
+      "backups": [
+       {
+        "supplier_id": "SUP16",
+        "name": "舒能科技",
+        "cert_status": "需验证",
+        "take_monthly": 144,
+        "headroom_monthly": 2959,
+        "switch_days": 70
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.9,
+      "switch_days": 70,
+      "earliest_switch_day": 70,
+      "switch_cost": {
+       "verify": 80000,
+       "expedite": 180,
+       "price_delta": -29600,
+       "ramp": 1843,
+       "total": 52423
+      },
+      "downtime_days": 0.0,
+      "tier": "中断期内无法切换",
+      "note": "备选 舒能科技 需完成认证，第 70 天才能切换；中断 20 天内库存仅覆盖 48.3 天（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M11",
+      "name": "机箱钣金与散热模组",
+      "criticality": "C",
+      "affected_share": 1.0,
+      "affected_suppliers": [
+       "盈长精密",
+       "鸿隼金属"
+      ],
+      "coverage_days": 48.8,
+      "stockout_day": 48.8,
+      "in_transit_counted": 6,
+      "backups": [],
+      "rejected": [],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（区域内无在册备选），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     }
+    ],
+    "line": {
+     "downtime_days": 11.6,
+     "lost_units": 232.7,
+     "nominal_margin_loss": 104724265,
+     "recoverable_units": 120.0,
+     "unrecoverable_units": 112.7,
+     "catchup_days": 30.0,
+     "margin_loss": 50724265,
+     "late_days": 41.6,
+     "penalty": 69816176,
+     "penalty_cap_hit": true,
+     "penalty_cap_amount": 69816176,
+     "switch_cost_total": 152414,
+     "total_hard_loss": 120540441
+    },
+    "worst_tier": "无解"
+   }
+  },
+  {
+   "input": {
+    "target": {
+     "type": "supplier",
+     "id": "SUP29"
+    },
+    "days": 30,
+    "event": "港口拥堵"
+   },
+   "result": {
+    "target": {
+     "type": "supplier",
+     "id": "SUP29",
+     "name": "擎算半导体"
+    },
+    "days": 30,
+    "event": "港口拥堵",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP29",
+      "name": "擎算半导体",
+      "city": "海外"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M01",
+      "name": "B300 GPU加速卡",
+      "criticality": "A",
+      "affected_share": 1.0,
+      "affected_suppliers": [
+       "擎算半导体"
+      ],
+      "coverage_days": 62.8,
+      "stockout_day": 62.8,
+      "in_transit_counted": 0,
+      "backups": [],
+      "rejected": [],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（区域内无在册备选），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M02",
+      "name": "HBM3e显存",
+      "criticality": "A",
+      "affected_share": 0.6,
+      "affected_suppliers": [
+       "擎算半导体"
+      ],
+      "coverage_days": 108.9,
+      "stockout_day": 108.9,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP17",
+        "name": "星汉存储",
+        "cert_status": "已认证",
+        "take_monthly": 64,
+        "headroom_monthly": 64,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.3969,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 15352,
+       "price_delta": -363220,
+       "ramp": 78092,
+       "total": -269776
+      },
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "备选仅能覆盖缺口 66%，不足 MOQ/产能，需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     }
+    ],
+    "line": {
+     "downtime_days": 0.0,
+     "lost_units": 0.0,
+     "nominal_margin_loss": 0,
+     "recoverable_units": 0.0,
+     "unrecoverable_units": 0.0,
+     "catchup_days": 0.0,
+     "margin_loss": 0,
+     "late_days": 0.0,
+     "penalty": 0,
+     "penalty_cap_hit": false,
+     "penalty_cap_amount": 0,
+     "switch_cost_total": -269776,
+     "total_hard_loss": 0
+    },
+    "worst_tier": "无解"
+   }
+  },
+  {
+   "input": {
+    "target": {
+     "type": "city",
+     "id": "深圳"
+    },
+    "days": 10,
+    "event": "限电"
+   },
+   "result": {
+    "target": {
+     "type": "city",
+     "id": "深圳",
+     "name": "深圳"
+    },
+    "days": 10,
+    "event": "限电",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP02",
+      "name": "恒信热控",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP04",
+      "name": "联科电子",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP07",
+      "name": "迅联连接",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP15",
+      "name": "群辉电源",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP20",
+      "name": "深存数码",
+      "city": "深圳"
+     },
+     {
+      "supplier_id": "SUP21",
+      "name": "禾田电子",
+      "city": "深圳"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M03",
+      "name": "26层HDI计算板",
+      "criticality": "A",
+      "affected_share": 0.55,
+      "affected_suppliers": [
+       "联科电子"
+      ],
+      "coverage_days": 53.1,
+      "stockout_day": 53.1,
+      "in_transit_counted": 45,
+      "backups": [
+       {
+        "supplier_id": "SUP05",
+        "name": "晶合板业",
+        "cert_status": "已认证",
+        "take_monthly": 88,
+        "headroom_monthly": 105,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.55,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 37,
+       "price_delta": -29920,
+       "ramp": 3397,
+       "total": -26487
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 晶合板业 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M04",
+      "name": "液冷UQD快接头",
+      "criticality": "B",
+      "affected_share": 0.3,
+      "affected_suppliers": [
+       "恒信热控"
+      ],
+      "coverage_days": 23.7,
+      "stockout_day": 23.7,
+      "in_transit_counted": 40,
+      "backups": [
+       {
+        "supplier_id": "SUP03",
+        "name": "瑞通流体",
+        "cert_status": "需验证",
+        "take_monthly": 96,
+        "headroom_monthly": 10152,
+        "switch_days": 112
+       }
+      ],
+      "rejected": [
+       {
+        "supplier_id": "SUP01",
+        "name": "华辰精密",
+        "reason": "可承接量 96 < MOQ 150"
+       }
+      ],
+      "covered_share": 0.3,
+      "switch_days": 112,
+      "earliest_switch_day": 112,
+      "switch_cost": {
+       "verify": 80000,
+       "expedite": 24204,
+       "price_delta": -12480,
+       "ramp": 922,
+       "total": 92646
+      },
+      "downtime_days": 0.0,
+      "tier": "中断期内无法切换",
+      "note": "备选 瑞通流体 需完成认证，第 112 天才能切换；中断 10 天内库存仅覆盖 23.7 天（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M05",
+      "name": "液冷冷板",
+      "criticality": "A",
+      "affected_share": 0.3,
+      "affected_suppliers": [
+       "恒信热控"
+      ],
+      "coverage_days": 32.8,
+      "stockout_day": 32.8,
+      "in_transit_counted": 32,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP01",
+        "name": "华辰精密",
+        "reason": "可承接量 48 < MOQ 80"
+       },
+       {
+        "supplier_id": "SUP03",
+        "name": "瑞通流体",
+        "reason": "可承接量 48 < MOQ 300"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 48 < MOQ 300；可承接量 48 < MOQ 80），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M06",
+      "name": "高速背板连接器",
+      "criticality": "A",
+      "affected_share": 0.55,
+      "affected_suppliers": [
+       "迅联连接"
+      ],
+      "coverage_days": 59.1,
+      "stockout_day": 59.1,
+      "in_transit_counted": 0,
+      "backups": [
+       {
+        "supplier_id": "SUP08",
+        "name": "安拓互连",
+        "cert_status": "已认证",
+        "take_monthly": 11,
+        "headroom_monthly": 249,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.55,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 37,
+       "price_delta": -2640,
+       "ramp": 265,
+       "total": -2338
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 安拓互连 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "none"
+     },
+     {
+      "material_id": "M07",
+      "name": "高端MLCC",
+      "criticality": "C",
+      "affected_share": 0.85,
+      "affected_suppliers": [
+       "禾田电子"
+      ],
+      "coverage_days": 18.1,
+      "stockout_day": 18.1,
+      "in_transit_counted": 60,
+      "backups": [
+       {
+        "supplier_id": "SUP22",
+        "name": "风禾高科",
+        "cert_status": "已认证",
+        "take_monthly": 204,
+        "headroom_monthly": 33964,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [],
+      "covered_share": 0.85,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 113,
+       "price_delta": -1428,
+       "ramp": 80,
+       "total": -1235
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 风禾高科 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "compatible"
+     },
+     {
+      "material_id": "M09",
+      "name": "企业级NVMe SSD",
+      "criticality": "C",
+      "affected_share": 0.1,
+      "affected_suppliers": [
+       "深存数码"
+      ],
+      "coverage_days": 532.8,
+      "stockout_day": 532.8,
+      "in_transit_counted": 45,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP17",
+        "name": "星汉存储",
+        "reason": "可承接量 16 < MOQ 50"
+       },
+       {
+        "supplier_id": "SUP19",
+        "name": "江城存储",
+        "reason": "可承接量 16 < MOQ 30"
+       },
+       {
+        "supplier_id": "SUP18",
+        "name": "铠芯半导体",
+        "reason": "可承接量 16 < MOQ 40"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 16 < MOQ 30；可承接量 16 < MOQ 40；可承接量 16 < MOQ 50），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M10",
+      "name": "CRPS电源模块",
+      "criticality": "B",
+      "affected_share": 0.2,
+      "affected_suppliers": [
+       "群辉电源"
+      ],
+      "coverage_days": 217.2,
+      "stockout_day": 217.2,
+      "in_transit_counted": 45,
+      "backups": [
+       {
+        "supplier_id": "SUP16",
+        "name": "舒能科技",
+        "cert_status": "需验证",
+        "take_monthly": 32,
+        "headroom_monthly": 2959,
+        "switch_days": 70
+       }
+      ],
+      "rejected": [
+       {
+        "supplier_id": "SUP13",
+        "name": "源盛电能",
+        "reason": "可承接量 32 < MOQ 60"
+       },
+       {
+        "supplier_id": "SUP14",
+        "name": "宝光电子",
+        "reason": "可承接量 32 < MOQ 40"
+       }
+      ],
+      "covered_share": 0.2,
+      "switch_days": 70,
+      "earliest_switch_day": 70,
+      "switch_cost": {
+       "verify": 80000,
+       "expedite": 40,
+       "price_delta": -3520,
+       "ramp": 410,
+       "total": 76930
+      },
+      "downtime_days": 0.0,
+      "tier": "中断期内无法切换",
+      "note": "备选 舒能科技 需完成认证，第 70 天才能切换；中断 10 天内库存仅覆盖 217.2 天（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     }
+    ],
+    "line": {
+     "downtime_days": 0.0,
+     "lost_units": 0.0,
+     "nominal_margin_loss": 0,
+     "recoverable_units": 0.0,
+     "unrecoverable_units": 0.0,
+     "catchup_days": 0.0,
+     "margin_loss": 0,
+     "late_days": 0.0,
+     "penalty": 0,
+     "penalty_cap_hit": false,
+     "penalty_cap_amount": 0,
+     "switch_cost_total": 139516,
+     "total_hard_loss": 0
+    },
+    "worst_tier": "无解"
+   }
+  },
+  {
+   "input": {
+    "target": {
+     "type": "city",
+     "id": "武汉"
+    },
+    "days": 14,
+    "event": "台风"
+   },
+   "result": {
+    "target": {
+     "type": "city",
+     "id": "武汉",
+     "name": "武汉"
+    },
+    "days": 14,
+    "event": "台风",
+    "affected_suppliers": [
+     {
+      "supplier_id": "SUP10",
+      "name": "光讯联创",
+      "city": "武汉"
+     },
+     {
+      "supplier_id": "SUP11",
+      "name": "华芯光电",
+      "city": "武汉"
+     },
+     {
+      "supplier_id": "SUP19",
+      "name": "江城存储",
+      "city": "武汉"
+     }
+    ],
+    "materials": [
+     {
+      "material_id": "M08",
+      "name": "800G光模块",
+      "criticality": "B",
+      "affected_share": 1.0,
+      "affected_suppliers": [
+       "光讯联创",
+       "华芯光电"
+      ],
+      "coverage_days": 48.9,
+      "stockout_day": 48.9,
+      "in_transit_counted": 45,
+      "backups": [],
+      "rejected": [
+       {
+        "supplier_id": "SUP12",
+        "name": "易通光联",
+        "reason": "可承接量 160 < MOQ 300"
+       }
+      ],
+      "covered_share": 0.0,
+      "switch_days": null,
+      "earliest_switch_day": null,
+      "switch_cost": null,
+      "downtime_days": 0.0,
+      "tier": "无解",
+      "note": "无可用备选（可承接量 160 < MOQ 300），需开新源或客户特批替代料（库存可覆盖本次中断期，期内不停线）",
+      "alternate_path": "direct"
+     },
+     {
+      "material_id": "M09",
+      "name": "企业级NVMe SSD",
+      "criticality": "C",
+      "affected_share": 0.2,
+      "affected_suppliers": [
+       "江城存储"
+      ],
+      "coverage_days": 266.4,
+      "stockout_day": 266.4,
+      "in_transit_counted": 45,
+      "backups": [
+       {
+        "supplier_id": "SUP20",
+        "name": "深存数码",
+        "cert_status": "已认证",
+        "take_monthly": 32,
+        "headroom_monthly": 4234,
+        "switch_days": 0
+       }
+      ],
+      "rejected": [
+       {
+        "supplier_id": "SUP17",
+        "name": "星汉存储",
+        "reason": "可承接量 32 < MOQ 50"
+       },
+       {
+        "supplier_id": "SUP18",
+        "name": "铠芯半导体",
+        "reason": "可承接量 32 < MOQ 40"
+       }
+      ],
+      "covered_share": 0.2,
+      "switch_days": 0,
+      "earliest_switch_day": 0,
+      "switch_cost": {
+       "verify": 0,
+       "expedite": 40,
+       "price_delta": -4160,
+       "ramp": 848,
+       "total": -3272
+      },
+      "downtime_days": 0.0,
+      "tier": "可切换",
+      "note": "备选 深存数码 可全额承接，切换耗时 0 天，库存可覆盖至切换完成",
+      "alternate_path": "direct"
+     }
+    ],
+    "line": {
+     "downtime_days": 0.0,
+     "lost_units": 0.0,
+     "nominal_margin_loss": 0,
+     "recoverable_units": 0.0,
+     "unrecoverable_units": 0.0,
+     "catchup_days": 0.0,
+     "margin_loss": 0,
+     "late_days": 0.0,
+     "penalty": 0,
+     "penalty_cap_hit": false,
+     "penalty_cap_amount": 0,
+     "switch_cost_total": -3272,
+     "total_hard_loss": 0
+    },
+    "worst_tier": "无解"
+   }
+  }
+ ],
+ "req": [
+  {
+   "input": {
+    "mid": "M04",
+    "weights": {
+     "D": 0.5,
+     "Q": 0.2,
+     "C": 0.2,
+     "S": 0.1
+    },
+    "qty": 2000,
+    "arrival_days": 21,
+    "cert_required": false,
+    "label": "紧急保供"
+   },
+   "result": {
+    "material_id": "M04",
+    "weights": {
+     "D": 0.5,
+     "Q": 0.2,
+     "C": 0.2,
+     "S": 0.1
+    },
+    "qty": 2000,
+    "arrival_days": 21,
+    "cert_required": false,
+    "excluded": [
+     {
+      "supplier_id": "SUP02",
+      "name": "恒信热控",
+      "reason": "承诺交期 35 天 > 到货窗口 21 天"
+     },
+     {
+      "supplier_id": "SUP03",
+      "name": "瑞通流体",
+      "reason": "承诺交期 56 天 > 到货窗口 21 天；门槛淘汰：OTIF 84.0% < 90%"
+     }
+    ],
+    "ranking": [
+     {
+      "supplier_id": "SUP01",
+      "name": "华辰精密",
+      "grade": "优选",
+      "base_score": 91.0,
+      "scen_score": 89.0,
+      "base_rank": 1,
+      "scen_rank": 1,
+      "delta": 0
+     }
+    ],
+    "allocation": {
+     "allocations": [
+      {
+       "supplier_id": "SUP01",
+       "name": "华辰精密",
+       "share": 1.0
+      }
+     ],
+     "excluded": [],
+     "gap": 0.0,
+     "notes": [
+      "供应商数超出预设台阶，均分（需人工复核）"
+     ]
+    },
+    "qualifier": "在「紧急保供」权重假设下"
+   }
+  },
+  {
+   "input": {
+    "mid": "M04",
+    "weights": {
+     "D": 0.25,
+     "Q": 0.25,
+     "C": 0.4,
+     "S": 0.1
+    },
+    "qty": 5000,
+    "arrival_days": 60,
+    "cert_required": true,
+    "label": "年度降本"
+   },
+   "result": {
+    "material_id": "M04",
+    "weights": {
+     "D": 0.25,
+     "Q": 0.25,
+     "C": 0.4,
+     "S": 0.1
+    },
+    "qty": 5000,
+    "arrival_days": 60,
+    "cert_required": true,
+    "excluded": [
+     {
+      "supplier_id": "SUP02",
+      "name": "恒信热控",
+      "reason": "月产能上限 4250 < 需求量 5000"
+     },
+     {
+      "supplier_id": "SUP03",
+      "name": "瑞通流体",
+      "reason": "认证要求：仅已认证；门槛淘汰：OTIF 84.0% < 90%"
+     }
+    ],
+    "ranking": [
+     {
+      "supplier_id": "SUP01",
+      "name": "华辰精密",
+      "grade": "优选",
+      "base_score": 91.0,
+      "scen_score": 89.8,
+      "base_rank": 1,
+      "scen_rank": 1,
+      "delta": 0
+     }
+    ],
+    "allocation": {
+     "allocations": [
+      {
+       "supplier_id": "SUP01",
+       "name": "华辰精密",
+       "share": 1.0
+      }
+     ],
+     "excluded": [],
+     "gap": 0.0,
+     "notes": [
+      "供应商数超出预设台阶，均分（需人工复核）"
+     ]
+    },
+    "qualifier": "在「年度降本」权重假设下"
+   }
+  },
+  {
+   "input": {
+    "mid": "M10",
+    "weights": {
+     "D": 0.3,
+     "Q": 0,
+     "C": 0.6,
+     "S": 0.1
+    },
+    "qty": 3000,
+    "arrival_days": 45,
+    "cert_required": false,
+    "label": "大批量铺货"
+   },
+   "result": {
+    "material_id": "M10",
+    "weights": {
+     "D": 0.3,
+     "Q": 0.0,
+     "C": 0.6,
+     "S": 0.1
+    },
+    "qty": 3000,
+    "arrival_days": 45,
+    "cert_required": false,
+    "excluded": [
+     {
+      "supplier_id": "SUP13",
+      "name": "源盛电能",
+      "reason": "月产能上限 2550 < 需求量 3000"
+     },
+     {
+      "supplier_id": "SUP14",
+      "name": "宝光电子",
+      "reason": "月产能上限 2210 < 需求量 3000"
+     },
+     {
+      "supplier_id": "SUP15",
+      "name": "群辉电源",
+      "reason": "月产能上限 1870 < 需求量 3000"
+     },
+     {
+      "supplier_id": "SUP16",
+      "name": "舒能科技",
+      "reason": "月产能上限 2975 < 需求量 3000；承诺交期 63 天 > 到货窗口 45 天；门槛淘汰：OTIF 83.3% < 90%"
+     }
+    ],
+    "ranking": [],
+    "allocation": {
+     "allocations": [],
+     "excluded": [],
+     "gap": 1.0,
+     "notes": [
+      "无可用供应商：全部被门槛淘汰，需开新源"
+     ]
+    },
+    "qualifier": "在「大批量铺货」权重假设下"
+   }
+  },
+  {
+   "input": {
+    "mid": "M07",
+    "weights": {
+     "D": 0.25,
+     "Q": 0.45,
+     "C": 0.2,
+     "S": 0.1
+    },
+    "qty": 1000,
+    "arrival_days": 30,
+    "cert_required": false,
+    "label": "质量优先"
+   },
+   "result": {
+    "material_id": "M07",
+    "weights": {
+     "D": 0.25,
+     "Q": 0.45,
+     "C": 0.2,
+     "S": 0.1
+    },
+    "qty": 1000,
+    "arrival_days": 30,
+    "cert_required": false,
+    "excluded": [
+     {
+      "supplier_id": "SUP21",
+      "name": "禾田电子",
+      "reason": "承诺交期 35 天 > 到货窗口 30 天"
+     },
+     {
+      "supplier_id": "SUP22",
+      "name": "风禾高科",
+      "reason": "承诺交期 42 天 > 到货窗口 30 天"
+     },
+     {
+      "supplier_id": "SUP23",
+      "name": "三瓷科技",
+      "reason": "承诺交期 56 天 > 到货窗口 30 天"
+     },
+     {
+      "supplier_id": "SUP24",
+      "name": "巨容电子",
+      "reason": "承诺交期 63 天 > 到货窗口 30 天"
+     },
+     {
+      "supplier_id": "SUP25",
+      "name": "阳宇科技",
+      "reason": "承诺交期 70 天 > 到货窗口 30 天；无成交记录，绩效不可评"
+     }
+    ],
+    "ranking": [],
+    "allocation": {
+     "allocations": [],
+     "excluded": [],
+     "gap": 1.0,
+     "notes": [
+      "无可用供应商：全部被门槛淘汰，需开新源"
+     ]
+    },
+    "qualifier": "在「质量优先」权重假设下"
+   }
+  },
+  {
+   "input": {
+    "mid": "M03",
+    "weights": {
+     "Q": 0.25,
+     "C": 0.25,
+     "D": 0.25,
+     "S": 0.25
+    },
+    "qty": 200,
+    "arrival_days": 50,
+    "cert_required": true,
+    "label": "自定义"
+   },
+   "result": {
+    "material_id": "M03",
+    "weights": {
+     "Q": 0.25,
+     "C": 0.25,
+     "D": 0.25,
+     "S": 0.25
+    },
+    "qty": 200,
+    "arrival_days": 50,
+    "cert_required": true,
+    "excluded": [
+     {
+      "supplier_id": "SUP05",
+      "name": "晶合板业",
+      "reason": "月产能上限 153 < 需求量 200"
+     },
+     {
+      "supplier_id": "SUP06",
+      "name": "越洋电路",
+      "reason": "认证要求：仅已认证；承诺交期 70 天 > 到货窗口 50 天；门槛淘汰：不合格率 2.70% > 2%"
+     }
+    ],
+    "ranking": [
+     {
+      "supplier_id": "SUP04",
+      "name": "联科电子",
+      "grade": "合格",
+      "base_score": 82.8,
+      "scen_score": 82.5,
+      "base_rank": 1,
+      "scen_rank": 1,
+      "delta": 0
+     }
+    ],
+    "allocation": {
+     "allocations": [
+      {
+       "supplier_id": "SUP04",
+       "name": "联科电子",
+       "share": 1.0
+      }
+     ],
+     "excluded": [],
+     "gap": 0.0,
+     "notes": [
+      "供应商数超出预设台阶，均分（需人工复核）"
+     ]
+    },
+    "qualifier": "在「自定义」权重假设下"
+   }
+  },
+  {
+   "input": {
+    "mid": "M11",
+    "weights": {
+     "D": 0.3,
+     "Q": 0,
+     "C": 0.6,
+     "S": 0.1
+    },
+    "qty": 500,
+    "arrival_days": 30,
+    "cert_required": false,
+    "label": "大批量铺货"
+   },
+   "result": {
+    "material_id": "M11",
+    "weights": {
+     "D": 0.3,
+     "Q": 0.0,
+     "C": 0.6,
+     "S": 0.1
+    },
+    "qty": 500,
+    "arrival_days": 30,
+    "cert_required": false,
+    "excluded": [
+     {
+      "supplier_id": "SUP26",
+      "name": "盈长精密",
+      "reason": "月产能上限 340 < 需求量 500"
+     },
+     {
+      "supplier_id": "SUP27",
+      "name": "鸿隼金属",
+      "reason": "月产能上限 298 < 需求量 500"
+     },
+     {
+      "supplier_id": "SUP28",
+      "name": "银峦精密",
+      "reason": "月产能上限 425 < 需求量 500；承诺交期 42 天 > 到货窗口 30 天"
+     }
+    ],
+    "ranking": [],
+    "allocation": {
+     "allocations": [],
+     "excluded": [],
+     "gap": 1.0,
+     "notes": [
+      "无可用供应商：全部被门槛淘汰，需开新源"
+     ]
+    },
+    "qualifier": "在「大批量铺货」权重假设下"
+   }
+  }
+ ]
+}

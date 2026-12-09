@@ -1,0 +1,9 @@
+把 DeepSeek 的 API Key（sk- 开头）粘贴到本文件，然后把文件名改成 ai_upstream_key.txt。
+
+申请地址：https://platform.deepseek.com/
+
+说明：
+- 只有 ai-proxy/gateway.py 会读取 config/ai_upstream_key.txt，真实 Key 不会下发给浏览器。
+- 页面 ⚙ 里填的是 ai-proxy/keys.json 里的虚拟 Key（board-ai 这类），请求经本地网关换成真实 Key 再转发。
+- 这个文件已被 .gitignore 排除，换新 key 只需覆盖本地的 ai_upstream_key.txt，不会进入 Git。
+- 网关不启动时，看板仍可离线使用，AI 回答回落到本地规则层。

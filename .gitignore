@@ -1,0 +1,23 @@
+# 本地密钥（绝不入库）
+config/tianditu_key.txt
+config/ai_upstream_key.txt
+*.key.txt
+
+# 网关运行数据
+ai-proxy/audit/
+ai-proxy/__pycache__/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 临时文件（打包中断可能留下）
+*.tmp
+js/*.tmp
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

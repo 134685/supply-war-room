@@ -1,0 +1,15 @@
+[
+ {
+  "site_id": "S01",
+  "name": "东莞整机制造基地",
+  "site_type": "工厂",
+  "province": "广东",
+  "city": "东莞",
+  "lat": 23.0207,
+  "lng": 113.7518,
+  "daily_capacity_units": 20,
+  "unit_price_cny": 3000000.0,
+  "gross_margin": 0.15,
+  "work_hours_per_day": 24
+ }
+]

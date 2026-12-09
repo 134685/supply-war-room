@@ -1,0 +1,9 @@
+把天地图（国家地理信息公共服务平台）的 key 粘贴到本文件，然后把文件名改成 tianditu_key.txt。
+
+申请地址：https://console.tianditu.gov.cn/
+应用类型选「服务端」，只给本地取数脚本用，不会出现在网页里。
+
+说明：
+- scripts/fetch_routes_tianditu.py、scripts/fetch_tianditu.py、scripts/calibrate_route_distance.py 会读取 config/tianditu_key.txt。
+- 这个文件已被 .gitignore 排除，换新 key 只需覆盖本地的 tianditu_key.txt，不会进入 Git。
+- 抓取结果已经打包进 js/real_routes.js 和 assets/，日常运行看板不需要这个 key。
