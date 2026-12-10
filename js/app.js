@@ -1,10 +1,3 @@
-/* ------------------------------------------------------------------
- * Supply War Room · 供应链战情室 —— B300 整机供应链沙盘
- * © 2026 H-N（GitHub: 134685）· 保留所有权利
- * 作品集展示仓库，仅供查看与学习；再分发、商用需作者书面许可（见 LICENSE）。
- * 仓库指纹：SWR-134685-HN-20261211-a7f3
- * 若在其他仓库/作品里看到本指纹或上述署名，说明内容源自本仓库。
- * ------------------------------------------------------------------ */
 /* app.js —— 供应链看板前端（地图 / 面板 / 交互）
  * 计算全部走 js/core.js（与 scripts/engine.py 同口径），本文件只做渲染与交互。
  * 离线双击运行：数据由 build_frontend.py 打包注入。
@@ -87,7 +80,6 @@
   const state = { prov: null, city: null, viewOverride: null, view: { type: "overview" }, cm: Object.assign({}, B.cm), sup: null, mat: null,
     hlProv: null, back: null,
     layers: { supply: true, expressway: true, national: false, rail: true, suppliers: true, cities: true },
-    hoverProv: null, backDrill: null,
     sim: { type: "province", id: "广东", days: 7, event: "台风" }, req: null };
   let LIVE = C.recompute(state.cm);
 
@@ -96,8 +88,6 @@
   mapEl.querySelector(".skeleton").remove();
   const chart = echarts.init(mapEl);
   window.__boardChart = chart;   // 调试/验收入口
-  // 仓库指纹落到 DOM（<html data-swr>）：截图/交付物被搬走时仍可举证来源
-  document.documentElement.dataset.swr = C.SWR_SIGNATURE || "SWR-134685-HN-20261211-a7f3";
   echarts.registerMap("china", window.CHINA_GEO);
 
   // ---------- 点 → 省：射线法反查（D-06-r77） ----------
@@ -414,36 +404,18 @@
     }
     return series;
   }
-  // D-06-r119：hover 省名样式。深色下不能写 "#FFFFFF"（会被 dkOpt 换成 #182739 变成黑字），
-  // 用 #F2F7FF + 深色描边 + 深底小衬底；浅色反过来给深字 + 白衬底
-  function hoverLabelStyle() {
-    return isDark()
-      ? {
-        color: "#F2F7FF", fontSize: 13, fontWeight: 700,
-        textBorderColor: "rgba(3,9,18,.95)", textBorderWidth: 2.6,
-        backgroundColor: "rgba(16,30,48,.94)", padding: [2, 6], borderRadius: 3,
-        borderColor: "rgba(92,141,255,.85)", borderWidth: 1
-      }
-      : {
-        color: "#0E1D33", fontSize: 12.5, fontWeight: 700,
-        textBorderColor: "rgba(255,255,255,.9)", textBorderWidth: 1.4,
-        backgroundColor: "rgba(255,255,255,.92)", padding: [2, 5], borderRadius: 3
-      };
-  }
   function buildRegions() {
-    const dkR = isDark();
     return GEO_NAMES.map(full => {
       // D-06-r41：右下角南海诸岛小框（无名字要素）只做插图：不高亮、不弹提示、点了不跳转
       if (full === "") {
-        const ib = isDark() ? "#3A5170" : "#C6D7E8";   // D-06-r120：插图小框同样不能靠替换表变成近底色
         return {
           name: full, cursor: "default",
-          itemStyle: { areaColor: provFill(""), borderColor: ib, borderWidth: .8, opacity: 1 },
+          itemStyle: { areaColor: provFill(""), borderColor: "#C6D7E8", borderWidth: .8, opacity: 1 },
           label: { show: false },
           emphasis: {
             disabled: true,
             label: { show: false },
-            itemStyle: { areaColor: provFill(""), borderColor: ib, borderWidth: .8, shadowBlur: 0 }
+            itemStyle: { areaColor: provFill(""), borderColor: "#C6D7E8", borderWidth: .8, shadowBlur: 0 }
           }
         };
       }
@@ -459,126 +431,43 @@
         labelShow = false;
       } else if (hl) {
         // D-06-r78：链路省份不再沿用份额色块（红/橙/蓝会读成"份额"），改中性底 + 亮蓝描边 + 外发光
-        // D-06-r120：普通省界提亮后，链路省界也得往上走一档，否则"选中"和"没选中"分不开
         st = isDark()
-          ? { areaColor: "rgba(17,29,45,.94)", borderColor: "#6E9CFF", borderWidth: 1.8, shadowBlur: 18, shadowColor: "rgba(92,141,255,.45)", opacity: 1 }
+          ? { areaColor: "rgba(17,29,45,.94)", borderColor: "#5C8DFF", borderWidth: 1.6, shadowBlur: 16, shadowColor: "rgba(92,141,255,.38)", opacity: 1 }
           : { areaColor: "rgba(255,255,255,.94)", borderColor: "#2F6BFF", borderWidth: 1.6, shadowBlur: 14, shadowColor: "rgba(47,107,255,.22)", opacity: 1 };
         labelShow = true;
       } else if (chainMode) {
-        // D-06-r120：链路态的非链路省原本 borderColor #22314A（深色）压到 .55，省界几乎与填充同色；
-        // 提到 #36506F 让它还能辨认出省的分块，但仍明显弱于链路的 #5C8DFF/1.6px+外发光
-        st = { areaColor: provFill(short), borderColor: isDark() ? "#36506F" : "#DCE7F5", borderWidth: isDark() ? .9 : .5, opacity: .55 };
+        st = { areaColor: provFill(short), borderColor: isDark() ? "#22314A" : "#DCE7F5", borderWidth: .5, opacity: .55 };
         labelShow = false;
       } else {
-        // D-06-r120：深色下普通省界 #26394F（由 #C6D7E8 替换而来）与省份填充基本同色，等于没有边界；
-        // 换成不参与替换表的钢蓝 #46658C、1px——能看出分块，但饱和度远低于链路的亮蓝，不会和高亮抢注意力
         st = isDark()
-          ? { areaColor: provFill(short), borderColor: "#46658C", borderWidth: 1, opacity: 1 }
+          ? { areaColor: provFill(short), borderColor: "#56789F", borderWidth: 1.1, opacity: 1 }
           : { areaColor: provFill(short), borderColor: "#C6D7E8", borderWidth: .8, opacity: 1 };
         labelShow = DER.province_spend_share[short] !== undefined;
       }
       // D-06-r74：深色下省名原本沿用"浅灰字 + 白描边"，白描边在深底上把字糊住看不清；
       // 改成"亮字 + 深描边"（描边负责把字从省份填充里挖出来），并给未被高亮的省名加半档字重
+      const dk = isDark();
+      const strong = state.prov === short || hl;
       return {
         name: full, itemStyle: st,
-        // D-06-r123：省名不再由 geo 标签绘制。geo 组件的绘制层级 z=1，永远压在 series 之下，
-        // 链路态/钻取态的市名（z 8.6~9）会把省名盖掉；改由 provNameSeries() 用独立散点层（z 9.4）统一画。
-        label: { show: false },
-        emphasis: {
-          // D-06-r124：hover 省名不再由 geo 标签补字（geo 在 series 之下，会被市名压住），
-          // 改由 provhover 系列在 PROV_CENTER 上重绘（z 9.6），这里只保留填充/描边反馈
-          label: { show: false },
-          itemStyle: dkR
-            ? { areaColor: "#24384F", borderColor: "#7BA6FF", borderWidth: 1.4, opacity: 1, shadowBlur: 14, shadowColor: "rgba(92,141,255,.45)" }
-            : { areaColor: "#FFFFFF", borderColor: "#2F6BFF", borderWidth: 1.2, opacity: 1, shadowBlur: 12, shadowColor: "rgba(47,107,255,.25)" }
-        }
-      };
-    });
-  }
-  // D-06-r123：省名独立成层，浮于市名之上（geo 标签在 z=1，被 series 压住）。
-  // 只挂字、不画点；省名字号/字重按"选中 > 链路 > 普通"分档，链路态把字上抬 14px 让位给市中心。
-  // D-06-r124：是否"常驻省名"抽成 provNamed()，hover 系列复用它避免同一省出两行字。
-  function provNamed(short) {
-    const chainMode = !!(state.sup && state.hlProv && state.hlProv.size);
-    if (state.prov === short) return true;
-    if (state.prov) return false;
-    if (state.hlProv && state.hlProv.has(short)) return true;
-    if (chainMode) return false;
-    return DER.province_spend_share[short] !== undefined;
-  }
-  // D-06-r126：突出态（钻取省 / 链路省）的省名上抬，但上抬量按"省会到省界北缘还有多少像素"来定，
-  // 别把字顶出省界；小省实在没地方就允许略微出界，但锁死在 10px 以内（"别偏太远"）。
-  let provNamesBuilt = null;   // { data, meta } 供 applyProvOffsets() 二次局部更新
-  function provOffsetFor(short, ctr) {
-    const bb = provBBox(short);
-    if (!bb || !ctr) return 10;
-    let p0, p1;
-    try {
-      p0 = chart.convertToPixel({ geoIndex: 0 }, ctr);
-      p1 = chart.convertToPixel({ geoIndex: 0 }, [ctr[0], bb.lat[1]]);
-    } catch (e) { return 10; }
-    if (!p0 || !p1) return 10;
-    const room = (p0[1] - p1[1]) - 7;         // 减去半个字高（11.5px），保证字的顶边还在省界内
-    if (room >= 14) return 14;
-    if (room >= 6) return Math.round(room);
-    return 10;                                 // 省界太小、塞不下：允许略微出界
-  }
-  function applyProvOffsets() {
-    if (!provNamesBuilt || !provNamesBuilt.data.length) return;
-    provNamesBuilt.meta.forEach(m => { m.item.label.offset = [0, -provOffsetFor(m.short, m.ctr)]; });
-    try { chart.setOption({ series: [{ id: "provnames", data: provNamesBuilt.data }] }); } catch (e) { /* noop */ }
-  }
-  function provNameSeries() {
-    const dk = isDark();
-    const data = [], meta = [];
-    GEO_NAMES.forEach(full => {
-      if (!full) return;
-      const short = C.normProv(full);
-      const hl = !!(state.hlProv && state.hlProv.has(short));
-      const on = provNamed(short);
-      const ctr = PROV_CENTER[short];
-      if (!on || !ctr) return;
-      const strong = state.prov === short || hl;
-      const item = {
-        name: full, value: ctr,
         label: {
-          show: true,
-          offset: [0, 0],
-          color: dk ? (strong ? "#F2F7FF" : "#C6D8EE") : (strong ? "#14243A" : "#54657B"),
+          show: labelShow,
+          color: dk ? "#FDFEFF"
+            : (strong ? "#14243A" : "#54657B"),
           fontSize: dk ? 11.5 : 11,
           fontWeight: strong ? 600 : (dk ? 500 : 400),
-          textBorderColor: dk ? "rgba(4,12,22,.88)" : (strong ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.8)"),
+          // 链路态下省名上抬，把中心位置让给市名（"河南省"不再压"平顶山"）
+          offset: hl ? [0, -14] : [0, 0],
+          textBorderColor: dk ? "rgba(4,12,22,.88)"
+            : (strong ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.8)"),
           textBorderWidth: dk ? 2.2 : 1
+        },
+        emphasis: {
+          label: { show: true, color: dk ? "#FDFEFF" : "#14243A", fontWeight: 600 },
+          itemStyle: { areaColor: dk ? "#1B2C42" : "#FFFFFF", shadowBlur: 12, shadowColor: "rgba(47,107,255,.25)" }
         }
       };
-      data.push(item);
-      if (strong) meta.push({ item, short, ctr });
     });
-    provNamesBuilt = { data, meta };
-    if (!data.length) return [];
-    return [{
-      id: "provnames", name: "provnames", type: "scatter", coordinateSystem: "geo", silent: true,
-      symbolSize: 0, animation: false, z: 9.4, data,
-      label: { show: true, formatter: "{b}", position: "inside" }
-    }];
-  }
-  // D-06-r124：hover 省名独立成层（z 9.6 > 省名 9.4 > 市名 8.6），锚点与常驻省名一致，
-  // 常驻名已在的省份不重复出字，只靠填充/描边反馈。
-  function provHoverData() {
-    const short = state.hoverProv;
-    if (!short || provNamed(short)) return [];
-    const full = PROV_GEO[short], ctr = PROV_CENTER[short];
-    if (!full || !ctr) return [];
-    return [{
-      name: full, value: ctr,
-      label: Object.assign({ show: true, offset: [0, 0], formatter: "{b}", position: "inside" }, hoverLabelStyle())
-    }];
-  }
-  let hoverProvT = 0;
-  function setHoverProv(short) {
-    if ((short || null) === state.hoverProv) return;
-    state.hoverProv = short || null;
-    try { chart.setOption({ series: [{ id: "provhover", data: provHoverData() }] }); } catch (e) { /* noop */ }
   }
   // ---------- 命名交通走廊（高速/国道/铁路，可选展示） ----------
   const LAYER_STYLE = {
@@ -757,7 +646,7 @@
     const out = [];
     if (ringData.length) out.push({
       name: "chainbounds", type: "lines", coordinateSystem: "geo", polyline: true, silent: true, z: 3.1,
-      data: ringData, lineStyle: { color: dk ? "#2E4864" : "#B4C9DF", width: 1, opacity: dk ? 1 : .85 }
+      data: ringData, lineStyle: { color: dk ? "#3E5C82" : "#B4C9DF", width: 1, opacity: dk ? 1 : .85 }
     });
     out.push({
       // 只挂市名、不画点：市界已经交代了形状，多一层圆点反而脏；animation:false 让市名跟着视角立刻出现，不跟地图缩放抢动画
@@ -823,10 +712,15 @@
       animationDurationUpdate: 180, animationEasingUpdate: "cubicOut",
       tooltip: Object.assign({
         trigger: "item", confine: true,
+        // D-06-r153：默认 0.4s 的位置过渡会让浮层在光标快速移动时“追不上”，
+        // 浅色下就成了白卡残影（截图里那个糊在西藏旁边的白框）。归零＝严丝合缝贴着光标。
+        transitionDuration: 0,
         formatter: p => (p.data && p.data.tip) ? p.data.tip : (p.name || "")
       }, isDark() ? {
         backgroundColor: "rgba(13,22,35,.96)", borderColor: "#2C405C", borderWidth: 1,
-        textStyle: { color: "#E4EDF9", fontSize: 12 },
+        // D-06-r148：悬停时弹出的省名文字改纯白（原来是偏灰蓝的 #E4EDF9）。
+        // 依旧不写 "#FFFFFF"：dkOpt() 会把它换成近底色 #182739，#FDFEFF 不在表里，看就是白。
+        textStyle: { color: "#FDFEFF", fontSize: 12 },
         extraCssText: "box-shadow:0 8px 24px rgba(0,0,0,.5);border-radius:8px;"
       } : {
         // 显式给浅色值：setOption 是合并，切回浅色时缺省字段会残留深色样式
@@ -846,12 +740,6 @@
         ...supplySeries(dim),
         ...subSeries(),
         ...chainCitySeries(view.zoom),
-        ...provNameSeries(),
-        {
-          id: "provhover", name: "provhover", type: "scatter", coordinateSystem: "geo", silent: true,
-          symbolSize: 0, animation: false, z: 9.6, data: provHoverData(),
-          label: { show: true, formatter: "{b}", position: "inside" }
-        },
         {
           name: "route", type: "lines", coordinateSystem: "geo", silent: true, z: 5,
           data: routeData, symbol: ["none", "arrow"], symbolSize: 6,
@@ -878,9 +766,7 @@
     };
   }
   function refreshMap() {
-    state.hoverProv = null;   // D-06-r124：视角/视图一变，上一帧的 hover 省名不收留
     chart.setOption(dkOpt(mapOption()), { replaceMerge: ["series"] });  // D-04-r9：整组替换 series，取消突出/还原视角后旧市界区县界与标注不残留
-    applyProvOffsets();   // D-06-r126：setOption 之后才有新投影，此时再按省界算省名上抬量
     // D-06-r30/r36：城市气泡仅在非物料过滤视图、且"重点城市"开关打开时绘制；城市与供应商图例随开关显隐
     const cityLegend = document.getElementById("cityLegend");
     if (cityLegend) cityLegend.style.display = (mapMatFilter() || !state.layers.cities) ? "none" : "";
@@ -896,6 +782,9 @@
   chart.on("georoam", () => {
     lastRoam = Date.now();
     keepCamera();   // 手动缩放/平移后记住相机，后续重绘不再跳回适配视角
+    // D-06-r150：拖拽/滚轮平移时把 tooltip 收掉。它是个带阴影的白色浮层，跟着光标走的同时
+    // 地图在底下动，浅色模式下会留下很明显的"拖影"（深色模式因为底色接近看不出来）。
+    try { chart.dispatchAction({ type: "hideTip" }); } catch (e) { /* noop */ }
   });
   // D-06-r77：点空白 = 取消全部突出展示（供应商链路 + 省份钻取），视角一律不动
   function clearAllHighlight() {
@@ -921,6 +810,22 @@
       return x >= x0 && x <= x1 && y >= y0 && y <= y1;
     } catch (err) { return false; }
   }
+  // D-06-r150：拖拽/滚轮漫游期间直接关掉 tooltip，松手再恢复。
+  // 只在 georoam 里 hideTip 不够——同一次 mousemove 里 ECharts 会把浮层又弹回来，
+  // 浅色模式下那块带阴影的白卡贴着光标走，就会留下很明显的"拖影"（深色底接近，看不出来）。
+  let tipOff = false;
+  function setTipEnabled(on) {
+    if (tipOff === !on) return;
+    tipOff = !on;
+    try { chart.setOption({ tooltip: { show: on } }); } catch (e) { /* noop */ }
+    if (!on) { try { chart.dispatchAction({ type: "hideTip" }); } catch (e) { /* noop */ } }
+  }
+  chart.getZr().on("mousedown", () => setTipEnabled(false));
+  chart.getZr().on("mouseup", () => setTipEnabled(true));
+  // 鼠标在画布外松开时 zr 收不到 mouseup，这里兜底，避免 tooltip 被永久关掉
+  window.addEventListener("mouseup", () => setTipEnabled(true));
+  chart.getZr().on("mousewheel", () => { setTipEnabled(false); setTimeout(() => setTipEnabled(true), 180); });
+  chart.getZr().on("globalout", () => setTipEnabled(true));
   chart.getZr().on("click", e => {
     if (e.offsetX != null && inInsetBox(e.offsetX, e.offsetY)) return;
     if (!e.target && e.offsetX != null) {
@@ -938,13 +843,7 @@
     if (now - pickT < 90) return;
     pickT = now;
     try { if (pickRouteAt(e.offsetX, e.offsetY)) chart.getZr().setCursorStyle("pointer"); } catch (err) { /* noop */ }
-    // D-06-r124：hover 省名走独立层（geo 标签在 series 之下会被市名压住），这里换算光标所在省
-    try {
-      const ll = chart.convertFromPixel({ geoIndex: 0 }, [e.offsetX, e.offsetY]);
-      setHoverProv(ll ? provinceAt(ll[0], ll[1]) : null);
-    } catch (err) { /* noop */ }
   });
-  chart.getZr().on("globalout", () => setHoverProv(null));
   // D-06-r76：细线（2px）在 zrender 里命中区间太窄，点击常穿透到 geo 层。
   // 兜底做"像素就近"判定：把当前可见干线的经纬度顶点转成屏幕像素，算点击点到折线的距离，
   // ≤ 11px 就当点中了这条线（等同于点该供应商）。
@@ -1439,10 +1338,6 @@
     state.view = v;
     if (v.type === "sup") {
       if (!prev || prev.type !== "sup") state.back = snapshotView(prev);   // D-06-r77：记住来处，再点一次原地退回
-      // D-06-r125：先钻了省/市再点供应商 → 取消省级突出，只保留供应商链路（两者混在一起，
-      // 省份会压住链路配色、链路省又点亮不了）。原钻取位置暂存，退回时原样恢复。
-      if (state.prov || state.city) state.backDrill = { prov: state.prov, city: state.city };
-      state.prov = null; state.city = null;
       state.sup = v.id;
       const s0 = SUP[v.id];
       if (s0 && s0.province === "海外") state.viewOverride = null;   // 境外供应商不在中国地图定位，回到全国视角
@@ -1454,12 +1349,6 @@
       state.viewOverride = null;              // 回到全国/适配视角，展示该物料全部供应商
     } else {
       state.mat = null;   // 进入总览/省/市/本厂/模拟等上下文，清除物料过滤残留
-      // D-06-r125：从供应商链路退回省/市时，把进链路前暂存的钻取位置还原（调用方已赋值则不动）
-      if ((v.type === "province" || v.type === "city") && !state.prov && state.backDrill) {
-        state.prov = state.backDrill.prov;
-        state.city = v.type === "city" ? state.backDrill.city : null;
-      }
-      if (v.type === "overview") state.backDrill = null;
     }
     if (keepCam) state.viewOverride = keepCam;   // D-06-r77：取消突出/退回上级都不动视角
     render();
