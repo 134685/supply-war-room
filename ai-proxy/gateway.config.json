@@ -1,0 +1,30 @@
+{
+  "host": "127.0.0.1",
+  "port": 4000,
+  "keys_file": "keys.json",
+  "audit_dir": "audit",
+  "_说明": "管理 Key 不写在这里，改用环境变量（见 admin_key_env）。查看用量：Authorization: Bearer <BOARD_ADMIN_KEY>",
+  "admin_key_env": "BOARD_ADMIN_KEY",
+  "upstreams": {
+    "board-ai": {
+      "base_url": "https://api.deepseek.com/v1",
+      "upstream_model": "deepseek-chat",
+      "key_env": "BOARD_UPSTREAM_KEY",
+      "key_file": "../config/ai_upstream_key.txt",
+      "timeout": 30
+    },
+    "board-ai-reasoner": {
+      "base_url": "https://api.deepseek.com/v1",
+      "upstream_model": "deepseek-reasoner",
+      "key_env": "BOARD_UPSTREAM_KEY",
+      "key_file": "../config/ai_upstream_key.txt",
+      "timeout": 60
+    },
+    "board-ai-mock": {
+      "base_url": "http://127.0.0.1:4010/v1",
+      "upstream_model": "mock",
+      "api_key": "sk-mock-upstream",
+      "timeout": 15
+    }
+  }
+}

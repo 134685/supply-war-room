@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supply War Room · 供应链战情室 | B300 整机供应链沙盘</title>
+<meta name="author" content="H-N (GitHub: 134685)">
+<meta name="swr-signature" content="SWR-134685-HN-20261211-a7f3">
+<meta name="copyright" content="© 2026 H-N · All rights reserved · 见 LICENSE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23182739'/><text x='32' y='44' font-family='Segoe UI,Arial,sans-serif' font-size='27' font-weight='700' fill='%237BA6FF' text-anchor='middle'>SW</text></svg>">
+<style>
+:root{
+  --bg:#F5F9FF; --card:#FFFFFF; --info:#EEF4FB; --line:#DCE7F5;
+  --txt:#14243A; --txt2:#6C7F96; --accent:#2F6BFF; --accent-bg:rgba(47,107,255,.08);
+  --risk:#E0484D; --warn:#F2A024; --ok:#2E9E7E;
+  --prov-line:#C6D7E8; --land:#F0F6FD;
+  --shadow:0 1px 2px rgba(20,36,58,.06),0 4px 12px rgba(20,36,58,.05);
+  --r:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--txt);
+  font:13px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-variant-numeric:tabular-nums;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+/* ---------- 顶栏 ---------- */
+header{
+  height:56px; flex:0 0 56px; display:flex; align-items:center; gap:16px;
+  padding:0 16px; background:var(--card); border-bottom:1px solid var(--line);
+}
+header h1{font-size:16px; font-weight:600; white-space:nowrap; flex:0 0 auto}
+header .sub{font-size:11px; color:var(--txt2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+header>button, header>.badge{flex:0 0 auto; white-space:nowrap}
+.badge{
+  font-size:11px; padding:2px 8px; border-radius:var(--r);
+  background:var(--info); color:var(--txt2); border:1px solid var(--line); white-space:nowrap;
+}
+.badge.warn{background:rgba(242,160,36,.12); color:#9A6B00; border-color:rgba(242,160,36,.35)}
+header .spacer{flex:1}
+.per{font-size:10px; color:var(--txt2); margin-left:1px}
+/* ---------- 主体 ---------- */
+main{flex:1; display:flex; min-height:0; gap:8px; padding:8px}
+#sidebar{
+  width:240px; flex:0 0 240px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); box-shadow:var(--shadow); display:flex; flex-direction:column; min-height:0;
+}
+#sidebar .side-head{padding:8px 16px; font-size:11px; color:var(--txt2); border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center}
+#matlist{flex:1; overflow-y:auto; padding:8px}
+.mat-item{
+  padding:8px; border-radius:var(--r); cursor:pointer; border:1px solid transparent;
+  display:flex; align-items:center; gap:8px; transition:background .18s ease-out;
+}
+.mat-item:hover{background:var(--info)}
+.mat-item.active{background:var(--accent-bg); border-color:var(--accent)}
+.mat-item .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;box-shadow:0 0 0 1px rgba(20,36,58,.14)}
+.mat-item .nm{flex:1; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mat-item .kt{font-size:11px; color:var(--txt2); cursor:help; padding:1px 3px; margin:-1px -3px; border-radius:3px}
+.side-legend{padding:7px 16px 8px; border-bottom:1px solid var(--line)}
+.side-legend .sl-title{display:block; font-size:10px; color:var(--txt2); margin-bottom:5px; letter-spacing:.2px}
+.side-legend .sl-items{display:flex; flex-wrap:wrap; gap:5px 12px; font-size:11px; color:var(--txt2)}
+.side-legend .ldot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; vertical-align:-1px; box-shadow:0 0 0 1px rgba(20,36,58,.14)}
+.side-foot{border-top:1px solid var(--line); padding:8px}
+.side-foot button{width:100%}
+/* ---------- 地图 ---------- */
+#mapwrap{
+  flex:6; min-width:0; position:relative; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow);
+}
+#map{position:absolute; inset:0}
+#maplegend{
+  position:absolute; left:16px; bottom:34px; display:flex; flex-wrap:wrap; row-gap:3px; gap:8px; align-items:center;
+  font-size:11px; color:var(--txt2); background:rgba(255,255,255,.9);
+  padding:4px 8px; border-radius:var(--r); border:1px solid var(--line);
+}
+#maplegend .sw{width:16px;height:8px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle}
+#maplegend .sw-site{width:11px;height:11px;border-radius:1px;transform:rotate(45deg);background:#14243A;border:1.5px solid #fff;box-shadow:0 0 0 1px #B9C6D6;margin-right:6px}
+#maplegend .sw-sup{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #2F6BFF;box-shadow:0 0 0 1px rgba(47,107,255,.25);margin-right:5px}
+/* D-06-r30：城市气泡风险图例（颜色对齐 cityRisk：红≥10 高/极高、橙5–9 中、蓝0–4 低；大小对齐 symbolSize=10+4√供应商数） */
+#maplegend .ml-group{display:inline-flex;align-items:center;gap:5px;padding-left:8px;margin-left:2px;border-left:1px solid var(--line);white-space:nowrap}
+#maplegend .sw-city{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(20,36,58,.18);vertical-align:middle}
+#maplegend .sw-city-sm{width:8px;height:8px}
+#maplegend .sw-city-lg{width:15px;height:15px}
+#mapnote{position:absolute; left:16px; bottom:8px; font-size:11px; color:var(--txt2); max-width:calc(100% - 32px); background:rgba(255,255,255,.88); padding:2px 6px; border-radius:4px}
+/* ---------- AI 悬浮球 / 对话面板（D-06-r42，r43 交互优化） ---------- */
+/* 悬浮球：透明气泡质感（毛玻璃 + 高光 + 内阴影），可拖动 */
+#aiFab{position:fixed; right:18px; bottom:18px; width:52px; height:52px; border-radius:50%;
+  background:linear-gradient(135deg, rgba(47,107,255,.52), rgba(31,164,99,.50));
+  -webkit-backdrop-filter:blur(12px) saturate(1.5); backdrop-filter:blur(12px) saturate(1.5);
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700; letter-spacing:.5px; cursor:grab; z-index:60; user-select:none; touch-action:none;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 8px 26px rgba(47,107,255,.28), 0 2px 6px rgba(20,36,58,.12),
+    inset 0 1px 1px rgba(255,255,255,.65), inset 0 -8px 14px rgba(255,255,255,.14);
+  text-shadow:0 1px 2px rgba(20,36,58,.25);
+  transition:transform .18s ease, box-shadow .18s ease, opacity .22s ease}
+#aiFab::before{content:""; position:absolute; left:10px; top:7px; width:18px; height:11px; border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); pointer-events:none}
+#aiFab:hover{transform:translateY(-2px) scale(1.04); box-shadow:0 12px 30px rgba(47,107,255,.36), inset 0 1px 1px rgba(255,255,255,.7)}
+#aiFab:active{cursor:grabbing}
+#aiFab.dragging{transition:none; cursor:grabbing}
+#aiFab i{position:absolute; right:7px; bottom:7px; width:7px; height:7px; border-radius:50%; background:#FFF; opacity:.9;
+  box-shadow:0 0 6px rgba(255,255,255,.9)}
+#aiFab.hidden{opacity:0; pointer-events:none; transform:scale(.5)}
+/* 对话框：位置/尺寸由 JS 以 left/top/width/height 管理，边缘 8 个拖拽手柄 */
+#aiChat{position:fixed; left:auto; top:auto; right:18px; bottom:78px; width:380px; height:470px;
+  min-width:300px; min-height:300px; background:rgba(255,255,255,.97);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.7); border-radius:16px;
+  box-shadow:0 18px 50px rgba(20,36,58,.26), 0 2px 8px rgba(20,36,58,.10), inset 0 1px 0 rgba(255,255,255,.9);
+  display:none; flex-direction:column; overflow:hidden; z-index:61;
+  transition:left .28s cubic-bezier(.22,.9,.3,1), top .28s cubic-bezier(.22,.9,.3,1),
+    width .28s cubic-bezier(.22,.9,.3,1), height .28s cubic-bezier(.22,.9,.3,1), opacity .2s ease}
+#aiChat.open{display:flex}
+#aiChat.anim-off{transition:none}
+#aiChat .ac-head{display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); flex:none;
+  cursor:grab; user-select:none; touch-action:none}
+#aiChat .ac-head:active{cursor:grabbing}
+#aiChat .ac-head b{font-size:13px; color:var(--txt); pointer-events:none}
+#aiChat .ac-tag{font-size:11px; color:var(--txt2); background:#F2F6FC; border:1px solid var(--line); border-radius:999px; padding:1px 8px;
+  max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none}
+#aiChat .ac-badge{font-size:10px; color:#2F6BFF; background:rgba(47,107,255,.1); border-radius:4px; padding:1px 5px; pointer-events:none}
+#aiChat .ac-winbtns{margin-left:auto; display:flex; align-items:center; gap:2px}
+#aiChat .ac-winbtns button{border:none; background:transparent; color:var(--txt2); cursor:pointer; font-size:13px;
+  width:24px; height:24px; border-radius:7px; line-height:1; display:flex; align-items:center; justify-content:center}
+#aiChat .ac-winbtns button:hover{background:#EEF3FB; color:var(--txt)}
+#aiChat .ac-body{flex:1 1 auto; min-height:0; overflow-y:auto; padding:10px 12px; background:#FAFCFF}
+#aiChat .msg{display:flex; margin-bottom:10px}
+#aiChat .msg.me{justify-content:flex-end}
+#aiChat .bubble{max-width:82%; font-size:12px; line-height:1.65; white-space:pre-wrap; word-break:break-word;
+  padding:8px 10px; border-radius:10px}
+#aiChat .bubble.ai{background:#fff; border:1px solid var(--line); color:var(--txt)}
+#aiChat .bubble.me{background:var(--accent-bg, #EAF1FF); border:1px solid rgba(47,107,255,.25); color:var(--txt)}
+#aiChat .ai-apply{margin-top:8px; font-size:11px; padding:3px 10px; border-radius:999px; border:1px solid rgba(47,107,255,.4);
+  background:#fff; color:#2F6BFF; cursor:pointer}
+#aiChat .ac-foot{flex:none; display:flex; gap:8px; padding:10px 12px; border-top:1px solid var(--line); background:#fff}
+#aiChat .ac-foot input{flex:1; min-width:0; font-size:12px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; outline:none}
+#aiChat .ac-foot input:focus{border-color:rgba(47,107,255,.5)}
+#aiChat .ac-foot button{font-size:12px; padding:0 14px; border-radius:8px; border:none; background:var(--accent, #2F6BFF); color:#fff; cursor:pointer}
+#aiChat .ac-note{flex:none; font-size:10px; color:var(--txt2); padding:0 12px 8px; line-height:1.5}
+/* r44：快捷 chips、打字指示、模型设置弹层 */
+#aiChat .ai-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+#aiChat .ai-chip{font-size:11px; line-height:1.4; padding:3px 10px; border-radius:999px; border:1px solid rgba(47,107,255,.35);
+  background:#F4F8FF; color:#2F6BFF; cursor:pointer; font-family:inherit}
+#aiChat .ai-chip:hover{background:#E6EFFF; border-color:rgba(47,107,255,.6)}
+#aiChat .ai-dots{display:inline-flex; gap:3px; padding:3px 2px}
+#aiChat .ai-dots i{width:6px; height:6px; border-radius:50%; background:#9DB4D6; animation:aiDot 1s infinite ease-in-out}
+#aiChat .ai-dots i:nth-child(2){animation-delay:.15s}
+#aiChat .ai-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aiDot{0%,80%,100%{transform:translateY(0); opacity:.45}40%{transform:translateY(-3px); opacity:1}}
+#aiCfgPanel{position:fixed; z-index:62; width:312px; max-width:calc(100vw - 16px); display:none;
+  background:rgba(255,255,255,.98); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 16px 44px rgba(20,36,58,.24); padding:12px 13px; font-size:11px; color:var(--txt)}
+#aiCfgPanel.open{display:block}
+#aiCfgPanel h4{font-size:12px; margin:0 0 8px; display:flex; align-items:center; gap:6px}
+#aiCfgPanel label{display:block; margin:7px 0 3px; color:var(--txt2)}
+#aiCfgPanel input[type=text],#aiCfgPanel input[type=password]{width:100%; box-sizing:border-box; font-size:11px;
+  padding:6px 8px; border:1px solid var(--line); border-radius:7px; outline:none; font-family:inherit}
+#aiCfgPanel input:focus{border-color:rgba(47,107,255,.5)}
+#aiCfgPanel .ac-cfg-row{display:flex; gap:6px; margin-top:10px}
+#aiCfgPanel .ac-cfg-row button{flex:1; font-size:11px; padding:6px 0; border-radius:7px; cursor:pointer; font-family:inherit;
+  border:1px solid var(--line); background:#fff; color:var(--txt)}
+#aiCfgPanel .ac-cfg-row button.primary{background:var(--accent,#2F6BFF); border-color:var(--accent,#2F6BFF); color:#fff}
+#aiCfgPanel .ac-cfg-row button:hover{filter:brightness(.97)}
+#aiCfgPanel .ac-cfg-status{margin-top:8px; min-height:14px; line-height:1.5; color:var(--txt2); word-break:break-all}
+#aiCfgPanel .ac-cfg-status.ok{color:#1F8A4C}
+#aiCfgPanel .ac-cfg-status.err{color:#C0392B}
+#aiCfgPanel .ac-cfg-note{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); color:var(--txt2); line-height:1.55}
+#aiCfgPanel .ac-cfg-on{display:flex; align-items:center; gap:6px; margin-bottom:2px; color:var(--txt); cursor:pointer}
+#aiCfgPanel .ac-cfg-on input{accent-color:var(--accent,#2F6BFF)}
+/* 边缘拖拽手柄：四边 + 四角，透明热区 */
+.ac-rz{position:absolute; z-index:5; touch-action:none}
+.ac-rz.n{left:10px; right:10px; top:-3px; height:8px; cursor:ns-resize}
+.ac-rz.s{left:10px; right:10px; bottom:-3px; height:8px; cursor:ns-resize}
+.ac-rz.e{top:10px; bottom:10px; right:-3px; width:8px; cursor:ew-resize}
+.ac-rz.w{top:10px; bottom:10px; left:-3px; width:8px; cursor:ew-resize}
+.ac-rz.ne{right:-4px; top:-4px; width:14px; height:14px; cursor:nesw-resize}
+.ac-rz.nw{left:-4px; top:-4px; width:14px; height:14px; cursor:nwse-resize}
+.ac-rz.se{right:-4px; bottom:-4px; width:14px; height:14px; cursor:nwse-resize}
+.ac-rz.sw{left:-4px; bottom:-4px; width:14px; height:14px; cursor:nesw-resize}
+#maptitle{position:absolute; left:16px; top:8px; font-size:11px; color:var(--txt2); max-width:60%}
+@media (min-width:1280px){ #maptitle{max-width:calc(100% - 372px)} }
+#mapctrl{
+  position:absolute; right:16px; top:8px; display:flex; gap:12px; align-items:flex-start;
+  background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:var(--r);
+  padding:5px 9px; font-size:11px; color:var(--txt2); z-index:5;
+}
+/* D-06-r36：图层开关改 2×3 网格——第一行 高速/国道/铁路，第二行 供应商/重点城市/供应干线；列宽按该列最宽项、列内左端对齐 */
+#mapctrl .lyr-grid{display:grid; grid-template-columns:repeat(3,max-content); column-gap:14px; row-gap:3px; justify-items:start; align-items:center}
+#mapctrl .lyr{display:flex; gap:4px; align-items:center; cursor:pointer; white-space:nowrap; justify-content:flex-start}
+#mapctrl input{accent-color:var(--accent); width:12px; height:12px; flex:none; margin:0}
+#mapctrl .sw{width:12px;height:3px;border-radius:2px;display:inline-block;flex:none}
+#mapctrl .sw-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;background:#fff;border:1.5px solid #2F6BFF;box-shadow:0 0 0 1px rgba(47,107,255,.25)}
+#mapctrl .sw-city{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(20,36,58,.18);background:linear-gradient(90deg,#E0484D,#F2A024,#2F6BFF)}
+/* D-06-r37：还原视角由单行小按钮改为与两行开关等高、带竖分隔线的胶囊（对齐 r36 的双行网格） */
+#mapctrl .lyr-sep{width:1px; align-self:stretch; background:var(--line); margin:0 1px}
+#mapctrl button{
+  align-self:stretch; display:inline-flex; align-items:center; gap:4px;
+  padding:0 12px; font-size:11px; font-weight:600; line-height:1; font-family:inherit; color:var(--txt2); white-space:nowrap;
+  background:var(--info); border:1px solid var(--line); border-radius:999px;
+  transition:background .18s ease-out, color .18s ease-out, border-color .18s ease-out;
+}
+#mapctrl button .ico{font-size:12px; line-height:1}
+#mapctrl button:hover{background:var(--accent-bg); color:var(--accent); border-color:rgba(47,107,255,.35)}
+#mapctrl button:active{transform:translateY(.5px)}
+/* ---------- 右侧信息面板 ---------- */
+#panel{
+  flex:4; min-width:360px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); box-shadow:var(--shadow); overflow-y:auto; padding:16px;
+}
+#panel h2{font-size:16px; font-weight:600; margin-bottom:8px; display:flex; align-items:center; gap:8px}
+#panel h3{font-size:13px; font-weight:600; margin:16px 0 8px; color:var(--txt)}
+.crumb{font-size:11px; color:var(--txt2); margin-bottom:8px}
+.crumb a{color:var(--accent); cursor:pointer; text-decoration:none}
+.kpi-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.kpi{flex:1; min-width:100px; background:var(--info); border-radius:var(--r); padding:8px}
+.kpi .v{font-size:28px; font-weight:600; line-height:1.2}
+.kpi .l{font-size:11px; color:var(--txt2); line-height:1.35}
+.kpi .l .l-sub{font-size:10px; color:var(--txt2); opacity:.85; margin-left:-3px; line-height:1.35}
+.kpi .v.small{font-size:16px}
+/* 物料详情 KPI：2×2 网格、数值与标签横纵居中（D-06-r27，仅物料行；总览/省级/本厂/模拟 KPI 行不变） */
+.kpi-row.kpi-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:8px 0}
+.kpi-row.kpi-grid2 .kpi{min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:3px; padding:10px 8px; min-height:76px}
+.kpi-row.kpi-grid2 .kpi .v.small{font-size:20px; line-height:1.15}
+.kpi-row.kpi-grid2 .kpi .l{font-size:11px; line-height:1.35}
+/* 总览 KPI：三卡保持一排，卡片内数值/标签水平＋垂直居中、三卡大数字严格共线（D-06-r28 起，仅总览行；省级/本厂/模拟行暂不动）。
+   D-06-r32 起三卡标签统一为“指标名＋第二行单位/说明”两行结构（左右卡单位“（元）/（元/小时）”移至第二行，与中间卡一致），
+   三卡内容块等高，flex 纵向居中后数字自然共线；gap 3px 保持数值-标签紧凑（D-06-r31）。 */
+.kpi-row.kpi-center .kpi{min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:3px; padding:10px 8px}
+.kpi-row.kpi-center .kpi .l{max-width:100%}
+.kpi-row.kpi-center .kpi .l .l-sub{margin-left:0}
+/* D-06-r33：三卡数值统一字体栈。三卡 .v 本同为 16px/600/tabular-nums，肉眼差异来自西文数字走 Segoe UI、中文“万”回退雅黑黑体（汉字字面更大更粗），
+   混排后纯数字的中间卡 3,902 显小显细；统一为雅黑系后数字与“万”同字体同字重，三卡视觉一致（仅总览行，其他 KPI 行不动） */
+.kpi-row.kpi-center .kpi .v{font-family:"Microsoft YaHei","Segoe UI",sans-serif}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{font-size:11px; color:var(--txt2); font-weight:500; text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); white-space:nowrap}
+td{padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:var(--info)}
+.num{text-align:right}
+.ctr{text-align:center}
+.tag{display:inline-block; font-size:11px; padding:0 8px; border-radius:var(--r); border:1px solid var(--line); background:var(--info); color:var(--txt2); white-space:nowrap}
+.tag[title]{cursor:help}
+.sl-title[title]{cursor:help}
+.help-q{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;border:1px solid var(--txt2);color:var(--txt2);font-size:9px;font-style:normal;line-height:1;margin-left:4px;vertical-align:-1px;cursor:help}
+.tag.g-优选{background:rgba(46,158,126,.12); color:var(--ok); border-color:rgba(46,158,126,.35)}
+.tag.g-合格{background:var(--accent-bg); color:var(--accent); border-color:rgba(47,107,255,.35)}
+.tag.g-观察{background:rgba(242,160,36,.12); color:#9A6B00; border-color:rgba(242,160,36,.35)}
+.rel-table td:nth-child(2),.rel-table td:nth-child(3),.rel-table td:nth-child(4),.rel-table td:nth-child(5){white-space:nowrap}
+.rel-table td:nth-child(6){white-space:nowrap; min-width:54px}
+.rel-table thead th.num{text-align:right}  /* D-06-r30：数值列表头与表体统一右对齐（原居中）；第6/7列认证/评级仍居中 */
+.rel-table th:nth-child(6),.rel-table th:nth-child(7),
+.rel-table td:nth-child(6),.rel-table td:nth-child(7){text-align:center}
+.tag.g-淘汰{background:rgba(224,72,77,.1); color:var(--risk); border-color:rgba(224,72,77,.35)}
+.tag.g-未评价{background:var(--info); color:var(--txt2)}
+.tag.r-低{background:rgba(46,158,126,.12); color:var(--ok); border-color:rgba(46,158,126,.35)}
+.tag.r-中{background:rgba(242,160,36,.12); color:#9A6B00; border-color:rgba(242,160,36,.35)}
+.tag.r-高,.tag.r-极高{background:rgba(224,72,77,.1); color:var(--risk); border-color:rgba(224,72,77,.35)}
+.gate{color:var(--risk); font-size:11px}
+.muted{color:var(--txt2)}
+.small{font-size:11px}
+/* 供应商对比列 */
+.cmp-grid{display:flex; gap:8px; overflow-x:auto; padding-bottom:8px}
+.sup-col{
+  flex:1; min-width:168px; border:1px solid var(--line); border-radius:var(--r);
+  padding:8px; background:var(--card); cursor:pointer; transition:box-shadow .18s ease-out;
+}
+.sup-col:hover{box-shadow:var(--shadow)}
+.sup-col.inactive{opacity:.62; background:var(--info)}
+.sup-col .nm{font-size:13px; font-weight:600; display:flex; justify-content:space-between; gap:4px; align-items:center}
+.sup-col .tco{font-size:28px; font-weight:600; margin:4px 0}
+.sup-col .delta{font-size:10px; white-space:nowrap}
+.delta.up{color:var(--risk)} .delta.down{color:var(--ok)} .delta.flat{color:var(--txt2)}
+.stackbar{display:flex; height:8px; border-radius:4px; overflow:hidden; margin:4px 0; background:var(--info)}
+.stackbar div{height:100%}
+.stack-legend{font-size:11px; color:var(--txt2); display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+.stack-legend .sw{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}
+.sup-col dl{font-size:11px; display:grid; grid-template-columns:auto 1fr; gap:2px 8px; margin-top:8px}
+.sup-col dt{color:var(--txt2)} .sup-col dd{text-align:right}
+#radar{width:100%; height:240px}
+.share-bar{display:flex; height:16px; border-radius:4px; overflow:hidden; margin:4px 0}
+.share-bar div{height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; min-width:0}
+.note-box{background:var(--info); border-left:3px solid var(--accent); padding:8px; border-radius:0 var(--r) var(--r) 0; font-size:11px; color:var(--txt2); margin:8px 0}
+.note-box.warn{border-left-color:var(--warn)}
+.note-box.risk{border-left-color:var(--risk)}
+/* ---------- 断供模拟 ---------- */
+.sim-ctrl{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; font-size:11px; color:var(--txt2)}
+.sim-field{display:inline-flex; align-items:center; gap:3px; white-space:nowrap; min-width:0}
+.sim-field .sf-lbl{white-space:nowrap}
+.sim-ctrl select{font:13px "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; padding:4px 6px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); color:var(--txt); text-align:center; text-align-last:center}
+.sim-ctrl select option{text-align:center}
+#simType{width:74px}
+#simTarget{width:138px}
+#simEvent{width:102px}
+.sim-ctrl input[type=range]{width:120px; accent-color:var(--accent)}
+.sim-ctrl b{color:var(--txt); font-size:13px}
+.sim-days-row{flex-basis:100%; display:flex; align-items:center; gap:8px; white-space:nowrap}
+/* 模拟结果五 KPI：等宽一行，避免 flex-wrap 挤成 3+2 孤儿行 */
+.sim-kpi{display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
+.sim-kpi .kpi{min-width:0; padding:6px}
+.sim-kpi .kpi .v{font-size:16px}
+.sim-kpi .kpi .l{font-size:10px; line-height:1.3}
+.sim-kpi .kpi .l .l-sub{font-size:9.5px; margin-left:0}
+.sim-tl{display:flex; height:16px; border-radius:4px; overflow:hidden; margin:4px 0; background:var(--info)}
+.sim-tl div{height:100%}
+.sim-tl-l{display:flex; justify-content:space-between; font-size:11px; color:var(--txt2); margin-bottom:8px}
+.tag.t-可切换{background:rgba(46,158,126,.12); color:var(--ok); border-color:rgba(46,158,126,.35)}
+.tag.t-中断期内无法切换{background:rgba(242,160,36,.12); color:#9A6B00; border-color:rgba(242,160,36,.35)}
+.tag.t-无解{background:rgba(224,72,77,.1); color:var(--risk); border-color:rgba(224,72,77,.35)}
+/* 逐物料结论表：固定列宽、单行不折行、数值右对齐，窄面板横向滚动兜底 */
+.table-scroll{overflow-x:auto}
+.sim-table{table-layout:fixed; min-width:0; font-size:12px}
+.sim-table th,.sim-table td{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:4px 5px}
+.sim-table th{font-size:11px}
+.sim-table th.num,.sim-table td.num{text-align:right}
+.sim-table col.c-mat{width:30%} .sim-table col.c-share{width:10.5%} .sim-table col.c-cov{width:14%}
+.sim-table col.c-tier{width:16%} .sim-table col.c-sw{width:15%} .sim-table col.c-cost{width:14.5%}
+.sim-table td .tag{padding:0 5px; font-size:10.5px}
+/* ---------- 需求驱动 ---------- */
+.req-chips{display:flex; gap:4px; flex-wrap:wrap; margin:8px 0}
+.chip{font-size:11px; padding:4px 8px}
+.chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.chip.on:hover{background:#2558D6}
+.req-inputs{display:flex; flex-wrap:wrap; align-items:center; margin:8px 0; font-size:11px; color:var(--txt2)}
+.req-inputs label{display:flex; align-items:center; gap:6px; white-space:nowrap}
+.req-inputs label:nth-child(1){margin-right:12px}
+.req-inputs label:nth-child(3){margin-left:auto; margin-right:auto}
+.req-inputs input[type=number]{width:76px; font:13px "Segoe UI","Microsoft YaHei",sans-serif; padding:4px; border:1px solid var(--line); border-radius:var(--r); color:var(--txt); text-align:center; -moz-appearance:textfield; appearance:textfield}
+.req-inputs input[type=number]::-webkit-inner-spin-button,.req-inputs input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+.req-inputs input[type=checkbox]{accent-color:var(--accent)}
+.req-ws{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 16px; margin:8px 0}
+.req-w-row{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--txt2); min-width:0}
+.req-w-row>span{flex:0 0 auto; white-space:nowrap}
+.req-w-row input{flex:1; min-width:0; accent-color:var(--accent)}
+.req-w-row b{color:var(--txt); min-width:36px; text-align:right}
+.delta-r.up{color:var(--ok)} .delta-r.down{color:var(--risk)} .delta-r.flat{color:var(--txt2)}
+button{
+  font:13px/1 inherit; padding:8px 16px; border-radius:var(--r); cursor:pointer;
+  border:1px solid var(--line); background:var(--card); color:var(--txt);
+  transition:background .18s ease-out;
+}
+button:hover{background:var(--info)}
+button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+button.primary:hover{background:#2558D6}
+/* ---------- 底部结论带 ---------- */
+#conclusion{
+  flex:0 0 auto; margin:0 8px 8px; padding:8px 16px; background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow);
+  font-size:13px; display:flex; gap:8px; align-items:center; min-height:40px;
+}
+#conclusion .ic{color:var(--accent); font-weight:600; flex:0 0 auto}
+/* 作者水印：固定在结论带右端，截图带走时署名跟着走（2026-12-11 加，保留所有权利） */
+#authorMark{margin-left:auto; flex:0 0 auto; font-size:11px; color:var(--txt2); letter-spacing:.2px; opacity:.85; user-select:none; margin-right:66px}
+/* ---------- 系数抽屉 ---------- */
+#drawer{
+  position:fixed; top:0; right:-400px; width:384px; height:100%; background:var(--card);
+  border-left:1px solid var(--line); box-shadow:-4px 0 12px rgba(20,36,58,.08);
+  transition:right .2s ease-out; z-index:50; display:flex; flex-direction:column;
+}
+#drawer.open{right:0}
+#drawer .d-head{padding:16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center}
+#drawer .d-head h2{font-size:16px}
+#drawer .d-body{flex:1; overflow-y:auto; padding:16px}
+.coef{margin-bottom:16px}
+.coef .c-l{display:flex; justify-content:space-between; font-size:11px; color:var(--txt2); margin-bottom:4px}
+.coef .c-l b{color:var(--txt); font-size:13px}
+.coef input[type=range]{width:100%; accent-color:var(--accent)}
+.coef .c-range{font-size:11px; color:var(--txt2)}
+.coef.out .c-l b{color:var(--warn)}
+#drawer .d-foot{padding:16px 12px; border-top:1px solid var(--line); display:flex; gap:6px; align-items:center}
+#drawer .d-foot .primary{flex:0 0 auto}
+.foot-note{font-size:10px; color:var(--txt2); white-space:nowrap; letter-spacing:-.1px}
+#mask{position:fixed; inset:0; background:rgba(20,36,58,.18); z-index:40; display:none}
+#mask.show{display:block}
+/* ---------- 骨架屏 ---------- */
+.skeleton{border-radius:var(--r); background:linear-gradient(90deg,var(--info) 25%,#F7FAFF 50%,var(--info) 75%); background-size:200% 100%; animation:sk 1.2s infinite}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-line{height:16px; margin-bottom:8px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+/* ---------- 窄屏降级（<1100px 纵向堆叠，保证小窗口可用） ---------- */
+@media (max-width:1100px){
+  body{overflow:auto}
+  main{flex-direction:column; overflow:visible}
+  #sidebar{width:100%; flex:0 0 auto; max-height:220px}
+  #mapwrap{flex:0 0 420px; min-height:420px}
+  #panel{min-width:0; flex:0 0 auto; overflow:visible}
+  header{flex-wrap:wrap; height:auto; min-height:56px; padding:8px 16px}
+}
+
+/* ========== 深色模式（D-06-r70 试验版）：只加覆盖，不改浅色原样式，删掉本块即回浅色 ========== */
+html[data-theme="dark"]{
+  --bg:#0B131E; --card:#111C2A; --info:#16233A; --line:#22314A;
+  --txt:#E4EDF9; --txt2:#8FA6C0; --accent:#5C8DFF; --accent-bg:rgba(92,141,255,.15);
+  --risk:#FF6B70; --warn:#F2A93B; --ok:#3DBF99;
+  --prov-line:#2B3D54; --land:#0F1A28;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] body{background:#0B131E}
+html[data-theme="dark"] #mapwrap{background:#060E18}
+html[data-theme="dark"] .badge{background:#16233A;border-color:#22314A}
+html[data-theme="dark"] .badge.warn{background:rgba(242,160,36,.14);color:#F2C078;border-color:rgba(242,169,59,.4)}
+html[data-theme="dark"] #maplegend,
+html[data-theme="dark"] #mapnote,
+html[data-theme="dark"] #mapctrl{background:rgba(15,24,37,.86);border-color:#22314A}
+html[data-theme="dark"] #maplegend .sw[style*="F9FCFF"]{background:#2E4762!important}
+html[data-theme="dark"] #maplegend .sw[style*="CFE1F7"]{background:#4A6E9E!important}
+html[data-theme="dark"] #maplegend .sw[style*="FAD59F"]{background:#C08A33!important}
+html[data-theme="dark"] #maplegend .sw[style*="F2B2B4"]{background:#C25A60!important}
+html[data-theme="dark"] #mapctrl .sw[style*="5B6B82"]{background:#7E93AC!important}
+html[data-theme="dark"] #mapctrl .sw[style*="1FA463"]{background:linear-gradient(90deg,#2FD08B,#45D2F5)!important}
+html[data-theme="dark"] #maplegend .sw-site{background:#E4EDF9;border-color:#0B131E;box-shadow:0 0 0 1px #33475F}
+html[data-theme="dark"] #maplegend .sw-sup,
+html[data-theme="dark"] #mapctrl .sw-dot{background:#0F1826;border-color:#5C8DFF;box-shadow:0 0 0 1px rgba(92,141,255,.3)}
+html[data-theme="dark"] #aiChat{background:rgba(15,24,37,.96);border-color:rgba(255,255,255,.10);box-shadow:0 20px 56px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] #aiChat .ac-body{background:#0D1725}
+html[data-theme="dark"] #aiChat .bubble.ai{background:#16233A;border-color:#22314A}
+html[data-theme="dark"] #aiChat .bubble.me{background:rgba(92,141,255,.16);border-color:rgba(92,141,255,.36)}
+html[data-theme="dark"] #aiChat .ac-tag{background:#16233A;border-color:#22314A}
+html[data-theme="dark"] #aiChat .ac-foot{background:#111C2A}
+html[data-theme="dark"] #aiChat .ac-foot input{background:#0D1725;color:var(--txt);border-color:#22314A}
+html[data-theme="dark"] #aiChat .ai-apply{background:#16233A}
+html[data-theme="dark"] #aiChat .ai-chip{background:rgba(92,141,255,.14);border-color:rgba(92,141,255,.4)}
+html[data-theme="dark"] #aiChat .ai-chip:hover{background:rgba(92,141,255,.24)}
+html[data-theme="dark"] #aiChat .ac-winbtns button:hover{background:#1B2B44}
+html[data-theme="dark"] #aiCfgPanel{background:rgba(15,24,37,.98);border-color:#22314A}
+html[data-theme="dark"] #aiCfgPanel input[type=text],
+html[data-theme="dark"] #aiCfgPanel input[type=password]{background:#0D1725;color:var(--txt);border-color:#22314A}
+html[data-theme="dark"] #aiCfgPanel .ac-cfg-row button{background:#16233A;border-color:#22314A}
+html[data-theme="dark"] .tag.g-观察,
+html[data-theme="dark"] .tag.r-中,
+html[data-theme="dark"] .tag.t-中断期内无法切换{color:#F2C078}
+html[data-theme="dark"] .skeleton{background:linear-gradient(90deg,#16233A 25%,#1E2E48 50%,#16233A 75%);background-size:200% 100%}
+html[data-theme="dark"] .chip.on:hover,
+html[data-theme="dark"] button.primary:hover{background:#4A7BEE}
+html[data-theme="dark"] #tip{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.02) 34%,rgba(255,255,255,0) 46%),
+    linear-gradient(180deg,rgba(38,54,78,.52) 0%,rgba(22,34,52,.62) 100%);
+  border-color:rgba(120,158,205,.42); color:#CBDCF0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 0 0 1px rgba(255,255,255,.06),
+    0 6px 16px rgba(0,0,0,.35),
+    0 26px 60px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] #tip .r1{color:#F0F6FF}
+html[data-theme="dark"] #tip.multi .r1{border-bottom-color:rgba(120,158,205,.34)}
+html[data-theme="dark"] #tip .r2{color:#B6CAE2}
+#btnTheme{font-size:12px; padding:7px 12px; border-radius:var(--r); cursor:pointer; font-family:inherit;
+  background:var(--info); color:var(--txt2); border:1px solid var(--line); white-space:nowrap}
+#btnTheme:hover{color:var(--accent); border-color:rgba(92,141,255,.4)}
+
+/* 自定义悬停浮层：接管页面所有 title/data-tip */
+#tip{
+  position:fixed; left:0; top:0; z-index:9999; max-width:346px;
+  padding:12px 16px 13px 16px; border-radius:12px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.10) 34%,rgba(255,255,255,0) 46%),
+    linear-gradient(180deg,rgba(246,251,255,.50) 0%,rgba(206,229,254,.58) 100%);
+  color:#24384F; border:1px solid rgba(166,196,232,.72);
+  font:400 12px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; text-wrap:pretty;
+  -webkit-backdrop-filter:blur(24px) saturate(1.6);
+  backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 0 0 1px rgba(255,255,255,.30),
+    0 6px 16px rgba(28,64,124,.10),
+    0 26px 60px rgba(28,64,124,.20);
+  display:none; pointer-events:none; white-space:pre-wrap;
+}
+#tip.on{display:block}
+#tip .r1{display:block; font-weight:600; color:#05142A; letter-spacing:.2px; font-size:12.5px}
+#tip.multi .r1{padding-bottom:8px; border-bottom:1px solid rgba(160,191,229,.62); margin-bottom:8px}
+#tip .r2{display:block; color:#263C55}
+</style>
+</head>
+<body>
+<header>
+  <h1>Supply War Room · 供应链战情室</h1>
+  <span class="sub">B300 整机 AI 服务器 · 东莞整机制造基地</span>
+  <span class="spacer"></span>
+  <span class="badge" id="dataDate"></span>
+  <span class="badge warn">模拟数据 · 企业名虚构</span>
+  <button id="btnTheme">深色模式</button>
+  <button id="btnSim">断供模拟</button>
+  <button id="btnCoef">成本系数</button>
+</header>
+<main>
+  <aside id="sidebar">
+    <div class="side-head"><span>物料清单（11）</span><span class="small muted">点选比价</span></div>
+    <div class="side-legend">
+      <span class="sl-title">圆点＝Kraljic 供应分类<i class="help-q" title="Kraljic 供应分类：按年采购额（利润影响）× 供应风险划分，决定「怎么管供应商」（供应侧）。
+
+功能关键度 A/B/C：该物料对整机功能与产线连续性的不可替代程度（产品侧）。两者相互独立，所以同一关键度可以对应不同供应分类。">?</i></span>
+      <span class="sl-items">
+        <span><i class="ldot" style="background:#E0484D"></i>战略</span>
+        <span><i class="ldot" style="background:#F2A024"></i>瓶颈</span>
+        <span><i class="ldot" style="background:#2F6BFF"></i>杠杆</span>
+        <span><i class="ldot" style="background:#2E9E7E"></i>一般</span>
+      </span>
+    </div>
+    <div id="matlist"></div>
+    <div class="side-foot">
+      <button id="btnOverview">全国总览</button>
+    </div>
+  </aside>
+  <section id="mapwrap">
+    <div id="maptitle" title="省份着色＝可议价采购金额占比（剔除 GPU/HBM 战略配额）；点省→市→区县逐级钻取，滚轮缩放、拖拽平移，再点或空白返回上级">省份着色＝可议价采购金额占比<br>点省→市→区县钻取 · 滚轮缩放 · 拖拽平移</div>
+    <div id="mapctrl">
+      <div class="lyr-grid">
+        <label class="lyr"><input type="checkbox" data-layer="expressway" checked><i class="sw" style="background:#2F6BFF"></i>高速</label>
+        <label class="lyr"><input type="checkbox" data-layer="national"><i class="sw" style="background:#F2A024"></i>国道</label>
+        <label class="lyr"><input type="checkbox" data-layer="rail" checked><i class="sw" style="background:#5B6B82"></i>铁路</label>
+        <label class="lyr"><input type="checkbox" data-layer="suppliers" checked><i class="sw-dot"></i>供应商</label>
+        <label class="lyr"><input type="checkbox" data-layer="cities" checked><i class="sw-city"></i>重点城市</label>
+        <label class="lyr"><input type="checkbox" data-layer="supply" checked><i class="sw" style="background:linear-gradient(90deg,#1FA463,#1FA6DA)"></i>供应干线</label>
+      </div>
+      <span class="lyr-sep"></span>
+      <button id="btnResetView"><span class="ico">↺</span>还原视角</button>
+    </div>
+    <div id="map"><div class="skeleton" style="position:absolute;inset:16px"></div></div>
+    <div id="maplegend">
+      <span><i class="sw" style="background:#F9FCFF"></i>0–10%</span>
+      <span><i class="sw" style="background:#CFE1F7"></i>10–25%</span>
+      <span><i class="sw" style="background:#FAD59F"></i>25–45%</span>
+      <span><i class="sw" style="background:#F2B2B4"></i>≥45%</span>
+      <span style="margin-left:8px"><i class="sw sw-site"></i>本厂</span>
+      <span id="supLegend" style="margin-left:8px"><i class="sw sw-sup"></i>供应商·点击定位</span>
+      <span class="ml-group" id="cityLegend" title="城市气泡：颜色＝该城市活跃供应商的最高供应风险值（红＝高/极高≥10，橙＝中 5–9，蓝＝低 0–4）；气泡越大＝该城市供应商越多（symbolSize 按 √供应商数 缩放）。物料详情按物料过滤时城市气泡隐藏。">
+        <i class="sw-city" style="background:#E0484D"></i>高风险
+        <i class="sw-city" style="background:#F2A024"></i>中风险
+        <i class="sw-city" style="background:#2F6BFF"></i>低风险
+        <i class="sw-city sw-city-sm" style="background:#9FB6D4"></i>
+        <i class="sw-city sw-city-lg" style="background:#9FB6D4"></i>
+        <span class="muted">大小＝供应商数</span>
+      </span>
+    </div>
+    <div id="mapnote" title="供应干线：公路线为天地图驾车规划真实轨迹（2026-12-09 抓取，简化），铁路线为沿图上铁路走廊的示意径路（两端含公路短驳）；高速/国道走廊轨迹来源天地图驾车规划 API（途经点约束+简化），铁路走廊为城市连线示意；计费里程：公路＝天地图驾车实测，铁路＝走廊径路长度；市/区县标注与边界（供应链路过省区，含铁路途经省）：阿里云 DataV 公开行政区划（简化）；物料视图只标注能供应该物料（有活跃供货关系）的供应商与干线；非精确路网测绘">供应线公路＝天地图实测轨迹，铁路＝沿走廊示意径路；计费里程公路实测、铁路按径路；非精确路网测绘</div>
+  </section>
+  <section id="panel">
+    <div class="skeleton sk-line" style="width:60%"></div>
+    <div class="skeleton sk-line" style="width:90%"></div>
+    <div class="skeleton sk-line" style="width:80%"></div>
+    <div class="skeleton" style="height:160px;margin-top:16px"></div>
+  </section>
+</main>
+<div id="conclusion"><span class="ic">结论</span><span id="conclusionText">加载中…</span><span id="authorMark" title="作品集项目 · 保留所有权利 · 详见 LICENSE">© 2026 H-N · 134685</span></div>
+
+<div id="mask"></div>
+<!-- 第 5 步：AI 悬浮球 + 可缩放对话框（规则版，离线可用） -->
+<div id="aiFab" title="AI 解读（规则版，离线可用）">
+  <span>AI</span><i></i>
+</div>
+<div id="aiChat" aria-label="AI 对话">
+  <div class="ac-head" id="aiHead">
+    <b>AI 解读</b><span class="ac-tag" id="aiCtxTag">当前：全国总览</span>
+    <span class="ac-badge" id="aiBadge">规则版</span>
+    <span class="ac-winbtns">
+      <button id="aiCfgBtn" title="大模型设置（可选，默认纯本地规则）">⚙</button>
+      <button id="aiMin" title="最小化（保留对话内容，缩成悬浮球）">—</button>
+      <button id="aiClose" title="关闭（对话内容保留，缩成悬浮球）">✕</button>
+    </span>
+  </div>
+  <div class="ac-body" id="aiBody"></div>
+  <div class="ac-foot">
+    <input id="aiInput" type="text" placeholder="大白话也行，例如：这批 MLCC 大概 30 万只、急着要、只认正规认证">
+    <button id="aiSend">发送</button>
+  </div>
+  <div class="ac-note">默认本地规则离线可用；⚙ 可接 OpenAI 兼容大模型，失败自动回落。AI 不改排序/份额，最终签字是人。拖标题栏移动、拖边缘缩放。</div>
+  <div class="ac-rz n" data-dir="n"></div><div class="ac-rz s" data-dir="s"></div>
+  <div class="ac-rz e" data-dir="e"></div><div class="ac-rz w" data-dir="w"></div>
+  <div class="ac-rz ne" data-dir="ne"></div><div class="ac-rz nw" data-dir="nw"></div>
+  <div class="ac-rz se" data-dir="se"></div><div class="ac-rz sw" data-dir="sw"></div>
+</div>
+<!-- r44：可选大模型设置（OpenAI 兼容；配置仅存本机 localStorage） -->
+<div id="aiCfgPanel" role="dialog" aria-label="AI 模型设置">
+  <h4>AI 模型设置（可选）</h4>
+  <label class="ac-cfg-on"><input type="checkbox" id="aiCfgOn"> 启用大模型增强（不勾则全程本地规则、离线可用）</label>
+  <label for="aiCfgEndpoint">接口地址（OpenAI 兼容，填到 /v1 或完整 /chat/completions 均可）</label>
+  <input type="text" id="aiCfgEndpoint" placeholder="https://api.deepseek.com/v1">
+  <label for="aiCfgModel">模型名</label>
+  <input type="text" id="aiCfgModel" placeholder="deepseek-chat / gpt-4o-mini / qwen-plus …">
+  <label for="aiCfgKey">API Key（仅保存在本机浏览器）</label>
+  <input type="password" id="aiCfgKey" placeholder="sk-...">
+  <div class="ac-cfg-row">
+    <button type="button" class="primary" id="aiCfgSave">保存</button>
+    <button type="button" id="aiCfgTest">测试连接</button>
+    <button type="button" id="aiCfgClear">清除</button>
+  </div>
+  <div class="ac-cfg-status" id="aiCfgStatus"></div>
+  <div class="ac-cfg-note">问答会把看板计算出的事实包发给模型组织语言，数字校验不过或超时/跨域失败都会自动回落本地规则；需求数量仍以本地解析为准。Key 只存在这台电脑的浏览器里，请勿在公共电脑勾选保存。</div>
+</div>
+<div id="drawer">
+  <div class="d-head"><h2>TCO 成本系数（实时重算）</h2><button id="btnCloseDrawer">✕</button></div>
+  <div class="d-body" id="coefBody"></div>
+  <div class="d-foot">
+    <button class="primary" id="btnResetCoef">复位到基准</button>
+    <span class="foot-note">系数变动只影响 TCO 与排序，不改原始台账</span>
+  </div>
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="js/china.js"></script>
+<script src="js/corridors.js"></script>
+<script src="js/real_routes.js"></script>
+<script src="js/subgeo.js"></script>
+<script src="js/city_bounds.js?v=r114"></script>
+<script src="js/data.js?v=r45"></script>
+<script src="js/core.js?v=r131"></script>
+<script src="js/ai.js?v=r52g"></script>
+<script src="js/app.js?v=r131"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "_说明": "虚拟 Key 表。页面只拿这里的 key；真实厂商 Key 不在这里（见 gateway.config.json）。daily_limit / rpm_limit 写 0 表示不限。",
+  "keys": [
+    {
+      "key": "sk-board-demo",
+      "project": "supply-chain-board",
+      "env": "local",
+      "role": "presenter",
+      "models": ["board-ai", "board-ai-mock"],
+      "daily_limit": 200,
+      "rpm_limit": 20,
+      "enabled": true
+    },
+    {
+      "key": "sk-board-test",
+      "project": "supply-chain-board",
+      "env": "test",
+      "role": "viewer",
+      "models": ["board-ai-mock"],
+      "daily_limit": 2,
+      "rpm_limit": 0,
+      "enabled": true
+    },
+    {
+      "key": "sk-board-burst",
+      "project": "supply-chain-board",
+      "env": "test",
+      "role": "viewer",
+      "models": ["board-ai-mock"],
+      "daily_limit": 0,
+      "rpm_limit": 2,
+      "enabled": true
+    }
+  ]
+}
